@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f47">
+  <title>สมัครสมาชิก — PLAY-THAI</title>
+  <meta name="description" content="สมัครสมาชิก PLAY-THAI ฟรี ในฐานะผู้เล่นหรือนักพัฒนาเกม เพื่อค้นพบและเผยแพร่เกมที่สร้างด้วย AI">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="register">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="auth-wrap">
+      <aside class="auth-side">
+        <a class="logo" href="index.html" style="font-size:20px"><span class="logo-mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 5.3v13.4L19 12z"/></svg></span><span>PLAY<span class="brand-accent">-THAI</span></span></a>
+        <div>
+          <h2>เริ่มต้นตรงนี้<br>ไม่ว่าคุณจะเล่นหรือสร้างเกม</h2>
+          <p style="max-width:420px;margin:12px 0 0">สมัครฟรีในไม่กี่วินาที — ผู้เล่นค้นพบเกมใหม่ได้ไม่รู้จบ นักพัฒนาลงเกมได้ฟรี ไม่มีค่าใช้จ่ายแอบแฝง</p>
+        </div>
+        <ol class="steps">
+          <li><b>01</b> สมัครสมาชิกและเลือกบทบาทของคุณ</li>
+          <li><b>02</b> นักพัฒนาสร้างโปรไฟล์และส่งเกมให้ตรวจสอบ</li>
+          <li><b>03</b> เกมผ่านการตรวจสอบแล้วเผยแพร่ให้ทุกคนเล่น</li>
+        </ol>
+      </aside>
+
+      <section class="auth-main">
+        <div class="auth-card">
+          <h1>สมัครสมาชิก</h1>
+          <p class="sub">มีบัญชีอยู่แล้ว? <a href="login.html">เข้าสู่ระบบ</a></p>
+          <form id="registerForm" novalidate>
+            <div class="field">
+              <label>คุณคือใคร?</label>
+              <div class="role-pick">
+                <label class="role-opt"><input type="radio" name="role" value="player" checked><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4.5 4.5 0 0 1 4.4 5.4l-.9 4.2a2.6 2.6 0 0 1-4.5 1.2L14.4 16H9.6L8 17.8a2.6 2.6 0 0 1-4.5-1.2l-.9-4.2A4.5 4.5 0 0 1 7 7z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11.3" r=".7" fill="currentColor"/><circle cx="17.6" cy="13" r=".7" fill="currentColor"/></svg></span><strong>ผู้เล่นเกม</strong><small>ค้นหา ทดลองเล่น ถูกใจ รีวิว และติดตามนักพัฒนา</small></label>
+                <label class="role-opt"><input type="radio" name="role" value="creator"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><strong>นักพัฒนาเกม</strong><small>มีโปรไฟล์นักพัฒนา ลงเกมฟรี และติดตามสถิติ</small></label>
+              </div>
+            </div>
+            <div class="field" data-field="name">
+              <label for="regName">ชื่อที่แสดง <span class="req">*</span></label>
+              <input id="regName" class="input" type="text" autocomplete="name" placeholder="เช่น สมชาย ใจดี">
+              <span class="error">กรุณากรอกชื่ออย่างน้อย 2 ตัวอักษร</span>
+            </div>
+            <div class="field" data-field="email">
+              <label for="regEmail">อีเมล <span class="req">*</span></label>
+              <input id="regEmail" class="input" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="error">กรุณากรอกอีเมลให้ถูกต้อง</span>
+            </div>
+            <div class="field hidden" data-field="devName" id="devNameField">
+              <label for="regDevName">ชื่อนักพัฒนาหรือสตูดิโอ <span class="req">*</span></label>
+              <input id="regDevName" class="input" type="text" placeholder="เช่น สตูดิโอบ้านนาเกมส์">
+              <span class="hint">ชื่อนี้จะแสดงเป็นชื่อผู้สร้างเกมและใช้สร้าง URL โปรไฟล์ของคุณ (URL ใช้ตัวอักษรอังกฤษ/ตัวเลข)</span>
+              <span class="error">กรุณากรอกชื่อนักพัฒนาอย่างน้อย 2 ตัวอักษร</span>
+            </div>
+            <div class="form-row">
+              <div class="field" data-field="password">
+                <label for="regPassword">รหัสผ่าน <span class="req">*</span></label>
+                <input id="regPassword" class="input" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร">
+                <span class="error">รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร</span>
+              </div>
+              <div class="field" data-field="passwordConfirm">
+                <label for="regPassword2">ยืนยันรหัสผ่าน <span class="req">*</span></label>
+                <input id="regPassword2" class="input" type="password" autocomplete="new-password" placeholder="พิมพ์รหัสผ่านอีกครั้ง">
+                <span class="error">รหัสผ่านทั้งสองช่องไม่ตรงกัน</span>
+              </div>
+            </div>
+            <div class="field" data-field="terms">
+              <label class="check" style="align-items:flex-start"><input type="checkbox" id="regTerms"> <span style="font-size:13px;color:var(--text-2);line-height:1.6">ฉันยอมรับข้อกำหนดการใช้งานและนโยบายเนื้อหา และรับทราบว่าข้อมูลในหน้านี้เป็นเว็บไซต์ต้นแบบ (Prototype) เพื่อการสาธิต</span></label>
+              <span class="error">กรุณายอมรับข้อกำหนดก่อนสมัครสมาชิก</span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">สมัครสมาชิกฟรี</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/auth.js"></script>
+</body>
+</html>

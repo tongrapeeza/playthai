@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://play-thai.example/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://play-thai.example/games.html</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://play-thai.example/developers.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://play-thai.example/articles.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=nova-sprite</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=moo-noi-adventure</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=bangkok-runner-2099</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=dragon-thai-saga</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=prompt-quest</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=muay-bot</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=lotus-garden</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=street-ghost</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=temple-builder-th</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=tom-yum-chef</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=quantum-khon</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/game.html?slug=khao-man-gai-rogue</loc><priority>0.8</priority></url>
+  <url><loc>https://play-thai.example/developer.html?slug=studio-nova</loc><priority>0.6</priority></url>
+  <url><loc>https://play-thai.example/developer.html?slug=moo-noi-games</loc><priority>0.6</priority></url>
+  <url><loc>https://play-thai.example/developer.html?slug=bangkok-indie-lab</loc><priority>0.6</priority></url>
+  <url><loc>https://play-thai.example/developer.html?slug=naga-works</loc><priority>0.6</priority></url>
+  <url><loc>https://play-thai.example/developer.html?slug=botchai-studio</loc><priority>0.6</priority></url>
+  <url><loc>https://play-thai.example/developer.html?slug=lotus-soft</loc><priority>0.6</priority></url>
+  <url><loc>https://play-thai.example/article.html?slug=weekly-picks-dec-2026</loc><priority>0.6</priority></url>
+  <url><loc>https://play-thai.example/article.html?slug=developer-story-nova-studio</loc><priority>0.6</priority></url>
+  <url><loc>https://play-thai.example/article.html?slug=how-to-create-ai-game</loc><priority>0.6</priority></url>
+  <url><loc>https://play-thai.example/article.html?slug=ai-tools-for-thai-creators</loc><priority>0.6</priority></url>
+</urlset>

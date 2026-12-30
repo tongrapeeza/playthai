@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f47">
+  <title>เข้าสู่ระบบ — PLAY-THAI</title>
+  <meta name="description" content="เข้าสู่ระบบ PLAY-THAI เพื่อกดถูกใจ รีวิวเกม และจัดการเกมของคุณใน Creator Studio">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="login">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="auth-wrap">
+      <aside class="auth-side">
+        <a class="logo" href="index.html" style="font-size:20px"><span class="logo-mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 5.3v13.4L19 12z"/></svg></span><span>PLAY<span class="brand-accent">-THAI</span></span></a>
+        <div>
+          <h2>ยินดีต้อนรับกลับมา<br>นักสร้างสรรค์และนักเล่นเกม</h2>
+          <p style="max-width:420px;margin:12px 0 0">เข้าสู่ระบบเพื่อกดถูกใจ รีวิวเกม ติดตามนักพัฒนา และจัดการเกมของคุณใน Creator Studio</p>
+        </div>
+        <div class="quotes" style="display:grid;gap:10px">
+          <div class="mini-game"><img src="assets/img/covers/cover-nova-sprite.jpg" alt=""><div><strong>Nova Sprite</strong><span>เกมแนะนำ · อาร์เคด</span></div></div>
+          <div class="mini-game"><img src="assets/img/covers/cover-moo-noi.jpg" alt=""><div><strong>Moo Noi Adventure</strong><span>มาแรง · ผจญภัย</span></div></div>
+          <div class="mini-game"><img src="assets/img/covers/cover-dragon-thai.jpg" alt=""><div><strong>Dragon Thai Saga</strong><span>อาร์พีจี · มี AI ในกลไกการเล่น</span></div></div>
+        </div>
+      </aside>
+
+      <section class="auth-main">
+        <div class="auth-card">
+          <h1>เข้าสู่ระบบ</h1>
+          <p class="sub">ยังไม่มีบัญชี? <a href="register.html">สมัครสมาชิกฟรี</a></p>
+          <form id="loginForm" novalidate>
+            <div class="field" data-field="email">
+              <label for="email">อีเมล <span class="req">*</span></label>
+              <input id="email" class="input" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="error">กรุณากรอกอีเมลให้ถูกต้อง</span>
+            </div>
+            <div class="field" data-field="password">
+              <label for="password">รหัสผ่าน <span class="req">*</span></label>
+              <input id="password" class="input" type="password" autocomplete="current-password" placeholder="อย่างน้อย 8 ตัวอักษร">
+              <span class="error">กรุณากรอกรหัสผ่าน</span>
+            </div>
+            <div class="field" data-field="form" style="margin-bottom:10px"><span class="error" id="loginError" style="font-size:13.5px"></span></div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">เข้าสู่ระบบ</button>
+          </form>
+
+          <div class="demo-box">
+            <strong>บัญชีสาธิตสำหรับทดลอง (รหัสผ่านทุกบัญชี: demo1234)</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+              <button type="button" class="btn btn-outline btn-sm demo-fill" data-email="player@play-thai.th">ผู้เล่น</button>
+              <button type="button" class="btn btn-outline btn-sm demo-fill" data-email="creator@play-thai.th">นักพัฒนา</button>
+              <button type="button" class="btn btn-outline btn-sm demo-fill" data-email="admin@play-thai.th">ผู้ดูแลระบบ</button>
+            </div>
+            <div style="margin-top:8px">กดปุ่มเพื่อกรอกอีเมลอัตโนมัติ แล้วกด “เข้าสู่ระบบ”</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f47">
+  <title>บทความและข่าวสาร — PLAY-THAI</title>
+  <meta name="description" content="ข่าวเกม แนะนำเกมรายสัปดาห์ เรื่องราวนักพัฒนาไทย คู่มือการสร้างเกมด้วย AI และเครื่องมือแนะนำ">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="articles">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="เส้นทางนำทาง"><a href="index.html">หน้าแรก</a><span class="sep">/</span><span>บทความ</span></nav>
+        <h1>บทความและข่าวสาร</h1>
+        <p>ข่าวเกมไทย แนะนำเกมรายสัปดาห์ เรื่องราวเบื้องหลังนักพัฒนา และคู่มือการสร้างเกมด้วย AI สำหรับมือใหม่</p>
+        <div class="chips" id="articleCats" style="margin-top:22px"></div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:28px">
+      <div class="container">
+        <div class="article-grid" id="articleGrid"></div>
+        <div class="empty hidden" id="articleEmpty"><div class="big" id="articleEmptyIcon"></div><h3>ยังไม่มีบทความในหมวดนี้</h3><p>ลองเลือกหมวดอื่นดูก่อนนะ</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/articles.js"></script>
+</body>
+</html>

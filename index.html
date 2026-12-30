@@ -1,0 +1,348 @@
+﻿<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f47">
+  <title>PLAY-THAI — ค้นพบเกมที่สร้างด้วย AI จากนักสร้างสรรค์ไทย</title>
+  <meta name="description" content="PLAY-THAI คือศูนย์รวมเกมที่สร้างด้วย AI ในประเทศไทย ค้นหาเกมใหม่ ทดลองเล่นจากต้นทาง และเผยแพร่ผลงานของคุณได้ฟรี">
+  <meta property="og:title" content="PLAY-THAI — ศูนย์รวมเกม AI ไทย">
+  <meta property="og:description" content="ค้นหาและทดลองเล่นเกมที่สร้างด้วย AI จากนักสร้างสรรค์ไทย ลงเกมฟรีสำหรับผู้สร้าง">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"PLAY-THAI","description":"ศูนย์รวมเกมที่สร้างด้วย AI ในประเทศไทย","areaServed":"TH"}
+  </script>
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero-school">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">PLAY-THAI · ศูนย์รวมเกมที่สร้างด้วย AI จากนักสร้างสรรค์ไทย</p>
+          <h1>ค้นพบเกมใหม่<br><span class="hl">จากนักสร้างสรรค์ไทย</span></h1>
+          <p class="lead">ใครก็สร้างเกมได้ แต่ไม่ใช่ทุกคนจะมีช่องทางให้คนค้นพบเกมของตัวเอง — PLAY-THAI คือพื้นที่ตรงนั้น ให้คุณค้นหา ทดลองเล่นจากต้นทาง และติดตามนักสร้างสรรค์ไทยได้ในที่เดียว</p>
+
+          <form class="search-bar search-bar-dark" id="heroSearch" role="search">
+            <span id="heroSearchIcon" aria-hidden="true"></span>
+            <label for="heroSearchInput" class="sr-only">ค้นหาชื่อเกม แนว หรือนักพัฒนา</label>
+            <input id="heroSearchInput" type="search" placeholder="ค้นหาชื่อเกม แนวเกม หรือนักพัฒนา…" autocomplete="off">
+            <button type="submit" class="btn btn-primary">ค้นหาเกม</button>
+          </form>
+
+          <div class="hero-cta">
+            <a href="games.html" class="btn btn-primary btn-lg">สำรวจเกมทั้งหมด <span aria-hidden="true">→</span></a>
+            <a href="studio.html?tab=submit" class="btn btn-outline-light btn-lg">ลงเกมฟรีสำหรับนักพัฒนา</a>
+          </div>
+
+          <ul class="hero-meta" aria-label="จุดเด่นของแพลตฟอร์ม">
+            <li><span class="hm-ico" data-ic="check-circle"></span>ลงเกมฟรี 100%</li>
+            <li><span class="hm-ico" data-ic="shield"></span>ตรวจสอบทุกเกมก่อนเผยแพร่</li>
+            <li><span class="hm-ico" data-ic="globe"></span>รองรับ Web · Mobile · PC</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== STATS BAR ===== -->
+    <section class="hero-stats-bar" aria-label="สถิติแพลตฟอร์ม">
+      <div class="container">
+        <div class="stats-card" id="heroStats"></div>
+      </div>
+    </section>
+
+    <!-- ===== QUICK LINKS ===== -->
+    <section class="quick-section" aria-label="ทางลัด">
+      <div class="container">
+        <div class="quick-grid">
+          <a class="quick-card" href="games.html">
+            <span class="q-ico" data-ic="search"></span>
+            <span class="q-text"><strong>ค้นหาเกม</strong><small>ทุกแนว ทุกแพลตฟอร์ม</small></span>
+            <span class="q-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="quick-card" href="studio.html?tab=submit">
+            <span class="q-ico" data-ic="upload"></span>
+            <span class="q-text"><strong>ส่งเกมเข้าตรวจสอบ</strong><small>ลงเกมฟรีใน 4 ขั้นตอน</small></span>
+            <span class="q-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="quick-card" href="developers.html">
+            <span class="q-ico" data-ic="users"></span>
+            <span class="q-text"><strong>ทำเนียบนักพัฒนา</strong><small>รู้จักผู้สร้างเกมไทย</small></span>
+            <span class="q-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="quick-card" href="articles.html">
+            <span class="q-ico" data-ic="book"></span>
+            <span class="q-text"><strong>บทความและคู่มือ</strong><small>ข่าวสาร เคล็ดลับ และเรื่องราว</small></span>
+            <span class="q-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-photo">
+            <img src="assets/img/covers/cover-lotus-garden.jpg" alt="ภาพประกอบเกมจากนักสร้างสรรค์ไทย" loading="lazy">
+          </div>
+          <div class="about-badge">
+            <span class="b-ico" data-ic="shield"></span>
+            <span><strong>ตรวจสอบทุกเกมก่อนเผยแพร่</strong><small>โดยทีมงาน PLAY-THAI · Manual Moderation</small></span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">เกี่ยวกับ PLAY-THAI</p>
+          <h2>พื้นที่ของคนสร้างเกม<br><span class="hl-blue">และคนที่รักการค้นพบ</span></h2>
+          <p>PLAY-THAI คือแพลตฟอร์มกลางสำหรับค้นหาและโปรโมตเกมที่สร้างด้วย AI ในประเทศไทย เปิดให้ผู้สร้างเกม นักพัฒนาอิสระ นักเรียน นักศึกษา และสตูดิโอ นำผลงานมาเผยแพร่ได้ฟรี</p>
+          <p>เราไม่ได้เป็นเครื่องมือสร้างเกมหรือร้านค้าเกม แต่เป็นพื้นที่ให้ผลงานได้พบผู้เล่น — ผู้เล่นค้นหาเกมใหม่ กรองตามแนวและแพลตฟอร์ม แล้วทดลองเล่นต่อที่เว็บไซต์ต้นทางของผู้พัฒนา</p>
+          <blockquote class="pull-quote">“ใครก็สร้างเกมได้ แต่ไม่ใช่ทุกคนจะมีช่องทางให้คนค้นพบเกมของตัวเอง”</blockquote>
+          <div class="btn-row">
+            <a href="register.html" class="btn btn-primary btn-lg">สมัครสมาชิกฟรี</a>
+            <a href="studio.html?tab=submit" class="btn btn-outline btn-lg">ส่งเกมเข้าตรวจสอบ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES (programs-style) ===== -->
+    <section class="section section-tint" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FEATURES &amp; APPROACH</p>
+            <h2>ฟีเจอร์และหลักการของแพลตฟอร์ม</h2>
+            <p>ทุกอย่างที่ PLAY-THAI ทำ เริ่มจากคำถามเดียว: ทำอย่างไรให้นักสร้างเกมไทยถูกค้นพบ และผู้เล่นได้ลองเกมที่ใช่</p>
+          </div>
+          <a href="games.html" class="link-more">ดูเกมทั้งหมด <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-ico" data-ic="compass"></span><span class="feature-tag">ผู้เล่น</span></div>
+            <h3>ค้นพบเกม</h3>
+            <span class="feature-sub">Discovery · ค้นหาและกรอง</span>
+            <p>เลือกดูเกมตามแนว แพลตฟอร์ม วิธีพัฒนา และการมี AI เป็นกลไกการเล่น พร้อมหน้าเกมแนะนำและเกมกำลังมาแรง</p>
+            <a class="feature-more" href="games.html">ดูเกมทั้งหมด <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-ico" data-ic="dashboard"></span><span class="feature-tag dark">นักพัฒนา</span></div>
+            <h3>Creator Studio</h3>
+            <span class="feature-sub">จัดการเกมและโปรไฟล์</span>
+            <p>แดชบอร์ดสำหรับเพิ่มและแก้ไขเกม บันทึกฉบับร่าง ดูสถานะการตรวจสอบ และจัดการโปรไฟล์นักพัฒนาของคุณ</p>
+            <a class="feature-more" href="studio.html">เข้าสู่ Creator Studio <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-ico" data-ic="image"></span><span class="feature-tag">หน้าเกม</span></div>
+            <h3>Game Showcase</h3>
+            <span class="feature-sub">ภาพปก · ภาพตัวอย่าง · วิดีโอ</span>
+            <p>ทุกเกมมี URL ถาวรสำหรับแชร์ พร้อมภาพปก ภาพตัวอย่าง วิดีโอเกมเพลย์ ข้อมูลวิธีพัฒนา และเครื่องมือ AI ที่ใช้</p>
+            <a class="feature-more" href="games.html?featured=1">ดูตัวอย่างหน้าเกม <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-ico" data-ic="heart"></span><span class="feature-tag gold">Phase 1.1</span></div>
+            <h3>ชุมชนเกม</h3>
+            <span class="feature-sub">ถูกใจ · รีวิว · ติดตาม</span>
+            <p>ผู้เล่นกดถูกใจ รีวิวเกม และติดตามนักพัฒนาได้ ส่วนรีวิวและฟีเจอร์ชุมชนบางส่วนจะทยอยเปิดหลัง MVP</p>
+            <a class="feature-more" href="games.html?sort=likes">ดูเกมที่มีคนถูกใจ <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-ico" data-ic="book"></span><span class="feature-tag dark">สื่อ</span></div>
+            <h3>บทความและข่าวสาร</h3>
+            <span class="feature-sub">Game Media</span>
+            <p>คู่มือการสร้างเกมด้วย AI ข่าวสารเกมใหม่ และเรื่องราวเบื้องหลังนักพัฒนาไทย อ่านได้ฟรีทุกบทความ</p>
+            <a class="feature-more" href="articles.html">อ่านบทความทั้งหมด <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-ico" data-ic="shield"></span><span class="feature-tag">ความปลอดภัย</span></div>
+            <h3>ตรวจสอบก่อนเผยแพร่</h3>
+            <span class="feature-sub">Draft · Pending · Published · Rejected</span>
+            <p>ทีมงานตรวจสอบทุกเกมก่อนเผยแพร่ และแจ้งเหตุผลให้ผู้สร้างเมื่อไม่ผ่าน เพื่อความน่าเชื่อถือของทั้งแพลตฟอร์ม</p>
+            <a class="feature-more" href="studio.html?tab=submit">อ่านขั้นตอนการส่งเกม <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-ico" data-ic="flag"></span><span class="feature-tag gold">ความปลอดภัย</span></div>
+            <h3>รายงานเนื้อหาและสิทธิ์</h3>
+            <span class="feature-sub">แจ้งละเมิด · ระงับเนื้อหา</span>
+            <p>ผู้เล่นรายงานเกมได้จากทุกหน้าเกม ผู้สร้างต้องยืนยันสิทธิ์ในเกม ภาพ วิดีโอ และทรัพย์สินทางปัญญาที่แนบมา</p>
+            <a class="feature-more" href="#" data-legal="report">อ่านแนวทางการรายงาน <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-ico" data-ic="zap"></span><span class="feature-tag dark">ฟรี</span></div>
+            <h3>ลงเกมฟรี 100%</h3>
+            <span class="feature-sub">Free Listing · ไม่มีค่าใช้จ่ายแอบแฝง</span>
+            <p>การลงเกมพื้นฐานฟรีทั้งหมด พื้นที่โปรโมตและโฆษณาในอนาคตจะแสดงป้ายชัดเจนและไม่แทรกผลการจัดอันดับทั่วไป</p>
+            <a class="feature-more" href="studio.html?tab=submit">เริ่มลงเกมฟรี <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PILLARS + QUOTE BANNER ===== -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <div>
+            <p class="eyebrow">WHY PLAY-THAI</p>
+            <h2>ทำไมต้อง PLAY-THAI</h2>
+            <p>เราออกแบบทุกส่วนเพื่อให้ผู้เล่นเจอเกมที่ใช่ และนักพัฒนามีพื้นที่แสดงผลงานอย่างเป็นธรรม</p>
+          </div>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <span class="p-num" aria-hidden="true">01</span>
+            <span class="pillar-ico" data-ic="gamepad"></span>
+            <h3>ผู้เล่น</h3>
+            <p>ค้นพบเกมใหม่จากนักสร้างสรรค์ไทยที่อาจไม่มีงบโฆษณา กรองตามแนวและแพลตฟอร์ม แล้วไปทดลองเล่นต่อที่ต้นทางได้ทันที</p>
+          </article>
+          <article class="pillar-card">
+            <span class="p-num" aria-hidden="true">02</span>
+            <span class="pillar-ico" data-ic="wrench"></span>
+            <h3>นักพัฒนา</h3>
+            <p>ลงเกมฟรี ได้หน้าเกมถาวร โปรไฟล์นักพัฒนา และช่องทางให้ชุมชนค้นพบผลงานของคุณ โดยไม่ต้องมีเว็บไซต์เป็นของตัวเอง</p>
+          </article>
+          <article class="pillar-card">
+            <span class="p-num" aria-hidden="true">03</span>
+            <span class="pillar-ico" data-ic="shield"></span>
+            <h3>ความไว้วางใจ</h3>
+            <p>ทุกเกมผ่านการตรวจสอบก่อนเผยแพร่ แยก “วิธีพัฒนาเกมด้วย AI” ออกจาก “เกมที่มี AI เป็นกลไกการเล่น” อย่างชัดเจน และมีช่องทางรายงานเนื้อหา</p>
+          </article>
+        </div>
+
+        <div class="quote-banner">
+          <div>
+            <span class="q-kicker">สำหรับนักพัฒนา</span>
+            <h3>“ส่งเกมของคุณ ให้คนทั้งประเทศได้ค้นพบ”</h3>
+          </div>
+          <p>ลงเกมฟรี ไม่มีค่าใช้จ่ายแอบแฝง ทีมงานตรวจสอบก่อนเผยแพร่ และคุณจะได้ URL ถาวรสำหรับแชร์ผลงาน</p>
+          <a href="studio.html?tab=submit" class="btn btn-primary btn-lg">เริ่มลงเกมฟรี <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED GAMES ===== -->
+    <section class="section" style="padding-top:8px">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FEATURED GAMES</p>
+            <h2>เกมแนะนำที่คัดสรรมาเพื่อคุณ</h2>
+            <p>คัดสรรโดยทีมงาน — เกมคุณภาพที่ควรลองสัปดาห์นี้</p>
+          </div>
+          <a href="games.html?featured=1" class="link-more">ดูเกมแนะนำทั้งหมด <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="game-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== TRENDING ===== -->
+    <section class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TRENDING NOW</p>
+            <h2>กำลังมาแรง</h2>
+            <p>เกมที่ผู้เล่นคลิกทดลองเล่นมากที่สุดในช่วงนี้</p>
+          </div>
+          <a href="games.html?sort=popular" class="link-more">ดูอันดับยอดนิยม <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="game-grid" id="trendingGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== NEW GAMES ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">NEW RELEASES</p>
+            <h2>เปิดตัวใหม่</h2>
+            <p>เกมล่าสุดจากนักพัฒนาบนแพลตฟอร์ม</p>
+          </div>
+          <a href="games.html?sort=new" class="link-more">ดูเกมใหม่ทั้งหมด <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="game-grid" id="newGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== NEWS / ARTICLES ===== -->
+    <section class="section section-tint" id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">NEWS &amp; ARTICLES</p>
+            <h2>ข่าวสารและบทความ</h2>
+            <p>ข่าวเกม แนะนำเกม และเรื่องราวเบื้องหลังนักพัฒนาไทย</p>
+          </div>
+          <a href="articles.html" class="link-more">ดูบทความทั้งหมด <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="article-grid" id="homeArticles"></div>
+      </div>
+    </section>
+
+    <!-- ===== CTA BAND (for developers) ===== -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <span class="cta-kicker">สำหรับนักพัฒนา</span>
+            <h2>มีเกมที่สร้างด้วย AI อยู่แล้วใช่ไหม?<br>ให้คนได้ค้นพบมัน</h2>
+            <p>ลงเกมฟรี ไม่มีค่าใช้จ่ายแอบแฝง เพียงส่งข้อมูลเกมและลิงก์ทดลองเล่น ทีมงานจะตรวจสอบก่อนเผยแพร่ให้คุณพร้อม URL ถาวรสำหรับแชร์</p>
+            <div class="btn-row">
+              <a href="studio.html?tab=submit" class="btn btn-primary btn-lg">เริ่มลงเกมฟรี <span aria-hidden="true">→</span></a>
+              <a href="article.html?slug=how-to-create-ai-game" class="btn btn-outline-light btn-lg">อ่านคู่มือการสร้างเกม</a>
+            </div>
+          </div>
+          <ol class="steps">
+            <li><b>01</b><span>สมัครสมาชิกและสร้างโปรไฟล์นักพัฒนา</span></li>
+            <li><b>02</b><span>กรอกข้อมูลเกม ภาพปก และลิงก์ทดลองเล่น</span></li>
+            <li><b>03</b><span>ส่งให้ทีมงานตรวจสอบก่อนเผยแพร่</span></li>
+            <li><b>04</b><span>แชร์หน้าเกมและติดตามสถิติผู้เล่น</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SHOWCASE BANNER ===== -->
+    <section class="section showcase-section">
+      <div class="container">
+        <div class="showcase-banner">
+          <a class="showcase-cover" href="game.html?slug=dragon-thai-saga" aria-label="ดูรายละเอียดเกม Dragon Thai Saga">
+            <img src="assets/img/covers/cover-dragon-thai.jpg" alt="ภาพปกเกม Dragon Thai Saga" loading="lazy">
+            <span class="sc-badge">เกมแนะนำ · RPG</span>
+          </a>
+          <div class="showcase-copy">
+            <span class="eyebrow">ผลงานเด่นจากนักพัฒนาไทย</span>
+            <h2>ตำนานมังกรไทย<br>Dragon Thai Saga</h2>
+            <p class="sc-sub">จาก Naga Works · เชียงใหม่</p>
+            <p>เกมแฟนตาซีผจญภัยตามหาพญานาคผู้พิทักษ์วัดโบราณ กับระบบต่อสู้แบบผลัดกันเทิร์น และ AI ที่คอยปรับความยากของศัตรูตามฝีมือผู้เล่น — ทุกตัวละครและเนื้อเรื่องมาจากนักเล่าเรื่องชาวไทย</p>
+            <div class="showcase-chips">
+              <span>RPG</span><span>AI Assisted</span><span>Web · PC</span><span>12+</span><span>มี AI ในกลไกการเล่น</span>
+            </div>
+            <div class="btn-row">
+              <a href="game.html?slug=dragon-thai-saga" class="btn btn-primary btn-lg">ดูรายละเอียดเกม <span aria-hidden="true">→</span></a>
+              <a href="developers.html" class="btn btn-outline-light btn-lg">พบนักพัฒนาคนอื่น</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>
