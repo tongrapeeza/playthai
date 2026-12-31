@@ -51,6 +51,8 @@
       plays: {},
       reports: JSON.parse(JSON.stringify(SEED_REPORTS)),
       devOverrides: {},
+      pins: [],
+      unpinned: [],
       settings: { requireApproval: true, acceptSubmissions: true, reportEmail: 'moderation@play-thai.th' },
       seq: 1
     };
@@ -83,13 +85,18 @@
   function decorate(g) {
     var base = g.baseLikes != null ? g.baseLikes : 0;
     var liked = (state.likes[g.id] || []).length;
+    var pinList = state.pins || [], unpinList = state.unpinned || [];
+    var isPinned = pinList.indexOf(g.slug) >= 0;
+    var effectiveFeatured = isPinned || (!!g.featured && unpinList.indexOf(g.slug) < 0);
     return Object.assign({}, g, {
       status: g.status || 'published',
       views: (g.views || 0) + (state.views[g.id] || 0),
       playClicks: (g.playClicks || 0) + (state.plays[g.id] || 0),
       likes: base + liked,
       baseLikes: base,
-      userLikes: liked
+      userLikes: liked,
+      pinned: isPinned,
+      featured: effectiveFeatured
     });
   }
 
@@ -149,6 +156,25 @@
     userGames: function () { return state.userGames.map(decorate); },
     allGames: function () { return this.seedGames().concat(this.userGames()); },
     publishedGames: function () { return this.allGames().filter(function (g) { return g.status === 'published'; }); },
+    pinnedGames: function () {
+      var self = this, order = this.state.pins || [];
+      return order.map(function (slug) { return self.publishedGames().find(function (g) { return g.slug === slug; }); }).filter(Boolean);
+    },
+    setPinned: function (slug, pinned) {
+      var pins = state.pins || (state.pins = []);
+      var unpinned = state.unpinned || (state.unpinned = []);
+      var seed = D.games.find(function (g) { return g.slug === slug; });
+      var i = pins.indexOf(slug);
+      if (pinned) {
+        if (i < 0) pins.unshift(slug);
+        state.unpinned = unpinned.filter(function (s) { return s !== slug; });
+      } else {
+        if (i >= 0) pins.splice(i, 1);
+        if (seed && seed.featured && state.unpinned.indexOf(slug) < 0) state.unpinned.push(slug);
+      }
+      save();
+      return pinned;
+    },
     gameBySlug: function (slug) { return this.allGames().find(function (g) { return g.slug === slug; }) || null; },
     gameById: function (id) { return this.allGames().find(function (g) { return g.id === id; }) || null; },
     myGames: function (userId) { return this.userGames().filter(function (g) { return g.ownerId === userId; }); },

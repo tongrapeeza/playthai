@@ -115,6 +115,19 @@
     }).join('');
     html += '</section></div>';
 
+    // pinned featured projects
+    var pinned = S.pinnedGames();
+    html += '<section class="panel" style="margin-bottom:18px"><div class="panel-title"><span class="pt">' + ic('star') + ' โปรเจกต์เด่น (ปักหมุดอยู่)</span><a href="admin.html?tab=games" class="link" style="font-size:13.5px">ไปหน้าจัดการเกมเพื่อปักหมุด</a></div>';
+    if (!pinned.length) html += '<p class="muted" style="margin:0">ยังไม่มีโปรเจกต์ที่ปักหมุด — ไปที่ “จัดการเกม” แล้วกด “ปักหมุดเด่น” เพื่อให้เกมขึ้นสไลด์แบนเนอร์และช่องเกมแนะนำบนหน้าแรก</p>';
+    else html += pinned.map(function (g) {
+      return '<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">' +
+        '<span class="thumb-sm">' + U.coverBlock(g) + '</span>' +
+        '<div style="flex:1;min-width:0"><strong style="display:block;font-size:14px">' + esc(g.title) + '</strong><span class="muted" style="font-size:12.5px">' + esc(devName(g.developer)) + ' · ' + esc(U.catName(g.category)) + '</span></div>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-act="unpin" data-slug="' + esc(g.slug) + '">' + ic('star') + ' เลิกปักหมุด</button>' +
+      '</div>';
+    }).join('');
+    html += '</section>';
+
     // top games
     var top = published.slice().sort(function (a, b) { return b.playClicks - a.playClicks; }).slice(0, 5);
     html += '<section style="margin-top:20px"><div class="panel-title"><span class="pt">' + ic('chart') + ' เกมยอดนิยม (คลิกทดลองเล่น)</span><a href="admin.html?tab=games" class="link" style="font-size:13.5px">จัดการเกม</a></div><div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>เกม</th><th>นักพัฒนา</th><th>เข้าชม</th><th>คลิกทดลองเล่น</th><th>ถูกใจ</th></tr></thead><tbody>' +
@@ -184,11 +197,16 @@
     host.innerHTML = '<div class="table-wrap"><table class="table" style="min-width:880px"><thead><tr><th>เกม</th><th>นักพัฒนา</th><th>สถานะ</th><th>สถิติ</th><th>การจัดการ</th></tr></thead><tbody>' +
       list.map(function (g) {
         var acts = '<a class="btn btn-outline btn-sm" href="' + U.gameUrl(g.slug) + '" target="_blank" rel="noopener">' + ic('eye') + ' ดู</a>';
+        if (g.status === 'published') {
+          acts += g.pinned
+            ? '<button type="button" class="btn btn-outline btn-sm" data-act="unpin" data-slug="' + esc(g.slug) + '" title="นำออกจากโปรเจกต์เด่น">' + ic('star') + ' เลิกปักหมุด</button>'
+            : '<button type="button" class="btn btn-primary btn-sm" data-act="pin" data-slug="' + esc(g.slug) + '" title="ปักหมุดเป็นโปรเจกต์เด่นบนหน้าแรก">' + ic('star') + ' ปักหมุดเด่น</button>';
+        }
         if (!g._isSeed) {
           if (g.status === 'pending') acts += '<button type="button" class="btn btn-success btn-sm" data-act="approve" data-id="' + esc(g.id) + '">อนุมัติ</button><button type="button" class="btn btn-danger btn-sm" data-act="reject" data-id="' + esc(g.id) + '">ปฏิเสธ</button>';
           else if (g.status === 'published') acts += '<button type="button" class="btn btn-danger btn-sm" data-act="suspend" data-id="' + esc(g.id) + '">' + ic('ban') + ' ระงับ</button>';
           else if (g.status === 'suspended') acts += '<button type="button" class="btn btn-success btn-sm" data-act="restore" data-id="' + esc(g.id) + '">' + ic('refresh') + ' คืนสถานะ</button>';
-        } else if (g.status === 'published') {
+        } else if (g.status === 'published' && !g.pinned) {
           acts += '<span class="muted" style="font-size:12px;align-self:center">ข้อมูลตัวอย่าง</span>';
         }
         return '<tr><td><div class="mini"><span class="thumb-sm">' + U.coverBlock(g) + '</span><div><strong>' + esc(g.title) + '</strong><span>/game/' + esc(g.slug) + '</span></div></div></td>' +
@@ -387,6 +405,16 @@
       if (!g) return;
       S.setGameStatus(id, 'published', { by: user.name, reason: 'คืนสถานะการเผยแพร่' });
       U.toast('คืนสถานะการเผยแพร่ “' + g.title + '” แล้ว', 'success'); refresh();
+    } else if (act === 'pin' || act === 'unpin') {
+      var slug = b.getAttribute('data-slug');
+      var pg = S.gameBySlug(slug);
+      if (!pg) return;
+      if (act === 'pin' && pg.status !== 'published') { U.toast('ปักหมุดได้เฉพาะเกมที่เผยแพร่แล้ว', 'error'); refresh(); return; }
+      S.setPinned(slug, act === 'pin');
+      U.toast(act === 'pin'
+        ? 'ปักหมุด “' + pg.title + '” เป็นโปรเจกต์เด่นแล้ว — แสดงบนหน้าแรกทันที'
+        : 'นำ “' + pg.title + '” ออกจากโปรเจกต์เด่นแล้ว', 'success');
+      refresh();
     } else if (act === 'report-resolve') onResolveReport(id, 'resolved');
     else if (act === 'report-dismiss') onResolveReport(id, 'dismissed');
     else if (act === 'save-settings') {

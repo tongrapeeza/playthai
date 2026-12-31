@@ -1,5 +1,5 @@
-﻿<!doctype html>
-<html lang="th" data-theme="light">
+<!doctype html>
+<html lang="th" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,68 +22,36 @@
   <div id="site-header"></div>
 
   <main>
-    <!-- ===== HERO ===== -->
-    <section class="hero-school">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">PLAY-THAI · ศูนย์รวมเกมที่สร้างด้วย AI จากนักสร้างสรรค์ไทย</p>
-          <h1>ค้นพบเกมใหม่<br><span class="hl">จากนักสร้างสรรค์ไทย</span></h1>
-          <p class="lead">ใครก็สร้างเกมได้ แต่ไม่ใช่ทุกคนจะมีช่องทางให้คนค้นพบเกมของตัวเอง — PLAY-THAI คือพื้นที่ตรงนั้น ให้คุณค้นหา ทดลองเล่นจากต้นทาง และติดตามนักสร้างสรรค์ไทยได้ในที่เดียว</p>
-
-          <form class="search-bar search-bar-dark" id="heroSearch" role="search">
-            <span id="heroSearchIcon" aria-hidden="true"></span>
-            <label for="heroSearchInput" class="sr-only">ค้นหาชื่อเกม แนว หรือนักพัฒนา</label>
-            <input id="heroSearchInput" type="search" placeholder="ค้นหาชื่อเกม แนวเกม หรือนักพัฒนา…" autocomplete="off">
-            <button type="submit" class="btn btn-primary">ค้นหาเกม</button>
-          </form>
-
-          <div class="hero-cta">
-            <a href="games.html" class="btn btn-primary btn-lg">สำรวจเกมทั้งหมด <span aria-hidden="true">→</span></a>
-            <a href="studio.html?tab=submit" class="btn btn-outline-light btn-lg">ลงเกมฟรีสำหรับนักพัฒนา</a>
+    <!-- ===== HERO BANNER ===== -->
+    <section class="hero-banner-section" aria-label="โปรเจกต์เด่น">
+      <div class="container">
+        <div class="hero-banner" id="heroBanner">
+          <div class="hb-media"><img id="hbImg" src="assets/img/covers/hero-banner.jpg" alt="ภาพเกมโปรเจกต์เด่น" width="1536" height="387"></div>
+          <div class="hb-shade" aria-hidden="true"></div>
+          <div class="hb-content">
+            <p class="hb-eyebrow"><span id="hbSpark" aria-hidden="true"></span> โปรเจกต์เด่น</p>
+            <h1 id="hbTitle">Skybound Siam</h1>
+            <p class="hb-meta" id="hbMeta">Aether Studio · ผจญภัย · กำลังพัฒนา</p>
+            <div class="hb-actions">
+              <a class="btn btn-primary btn-lg" id="hbCta" href="games.html?featured=1">ดูโปรเจกต์ <span aria-hidden="true">→</span></a>
+              <button type="button" class="hb-icon-btn" id="hbBookmark" data-bookmark="bangkok-runner-2099" aria-label="บันทึกโปรเจกต์"></button>
+            </div>
           </div>
-
-          <ul class="hero-meta" aria-label="จุดเด่นของแพลตฟอร์ม">
-            <li><span class="hm-ico" data-ic="check-circle"></span>ลงเกมฟรี 100%</li>
-            <li><span class="hm-ico" data-ic="shield"></span>ตรวจสอบทุกเกมก่อนเผยแพร่</li>
-            <li><span class="hm-ico" data-ic="globe"></span>รองรับ Web · Mobile · PC</li>
-          </ul>
+          <button type="button" class="hb-nav prev" id="hbPrev" aria-label="โปรเจกต์ก่อนหน้า">&#8249;</button>
+          <button type="button" class="hb-nav next" id="hbNext" aria-label="โปรเจกต์ถัดไป">&#8250;</button>
+          <div class="hb-dots" id="hbDots" aria-hidden="true"></div>
         </div>
-
       </div>
     </section>
 
-    <!-- ===== STATS BAR ===== -->
-    <section class="hero-stats-bar" aria-label="สถิติแพลตฟอร์ม">
+    <!-- ===== TRENDING PROJECTS ===== -->
+    <section class="section proj-section" id="trending">
       <div class="container">
-        <div class="stats-card" id="heroStats"></div>
-      </div>
-    </section>
-
-    <!-- ===== QUICK LINKS ===== -->
-    <section class="quick-section" aria-label="ทางลัด">
-      <div class="container">
-        <div class="quick-grid">
-          <a class="quick-card" href="games.html">
-            <span class="q-ico" data-ic="search"></span>
-            <span class="q-text"><strong>ค้นหาเกม</strong><small>ทุกแนว ทุกแพลตฟอร์ม</small></span>
-            <span class="q-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="quick-card" href="studio.html?tab=submit">
-            <span class="q-ico" data-ic="upload"></span>
-            <span class="q-text"><strong>ส่งเกมเข้าตรวจสอบ</strong><small>ลงเกมฟรีใน 4 ขั้นตอน</small></span>
-            <span class="q-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="quick-card" href="developers.html">
-            <span class="q-ico" data-ic="users"></span>
-            <span class="q-text"><strong>ทำเนียบนักพัฒนา</strong><small>รู้จักผู้สร้างเกมไทย</small></span>
-            <span class="q-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="quick-card" href="articles.html">
-            <span class="q-ico" data-ic="book"></span>
-            <span class="q-text"><strong>บทความและคู่มือ</strong><small>ข่าวสาร เคล็ดลับ และเรื่องราว</small></span>
-            <span class="q-arrow" aria-hidden="true">→</span>
-          </a>
+        <div class="section-head proj-head">
+          <div><h2 class="proj-title"><span class="proj-flame" id="projFlame" aria-hidden="true"></span> โปรเจกต์มาแรง</h2></div>
+          <a href="games.html?sort=popular" class="link-more">ดูทั้งหมด <span aria-hidden="true">&#8250;</span></a>
         </div>
+        <div class="game-grid" id="trendingGrid"></div>
       </div>
     </section>
 
@@ -92,7 +60,7 @@
       <div class="container about-grid">
         <div class="about-visual">
           <div class="about-photo">
-            <img src="assets/img/covers/cover-lotus-garden.jpg" alt="ภาพประกอบเกมจากนักสร้างสรรค์ไทย" loading="lazy">
+            <img src="assets/img/covers/about-game.jpg" alt="ภาพประกอบเกมจากนักสร้างสรรค์ไทย" loading="lazy">
           </div>
           <div class="about-badge">
             <span class="b-ico" data-ic="shield"></span>
@@ -244,21 +212,6 @@
       </div>
     </section>
 
-    <!-- ===== TRENDING ===== -->
-    <section class="section section-tint">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">TRENDING NOW</p>
-            <h2>กำลังมาแรง</h2>
-            <p>เกมที่ผู้เล่นคลิกทดลองเล่นมากที่สุดในช่วงนี้</p>
-          </div>
-          <a href="games.html?sort=popular" class="link-more">ดูอันดับยอดนิยม <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="game-grid" id="trendingGrid"></div>
-      </div>
-    </section>
-
     <!-- ===== NEW GAMES ===== -->
     <section class="section">
       <div class="container">
@@ -317,7 +270,7 @@
       <div class="container">
         <div class="showcase-banner">
           <a class="showcase-cover" href="game.html?slug=dragon-thai-saga" aria-label="ดูรายละเอียดเกม Dragon Thai Saga">
-            <img src="assets/img/covers/cover-dragon-thai.jpg" alt="ภาพปกเกม Dragon Thai Saga" loading="lazy">
+            <img src="assets/img/covers/game-knight.jpg" alt="ภาพปกเกม Dragon Thai Saga" loading="lazy">
             <span class="sc-badge">เกมแนะนำ · RPG</span>
           </a>
           <div class="showcase-copy">

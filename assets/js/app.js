@@ -6,6 +6,11 @@
 
   /* ---------- Icon set (24×24, stroke) ---------- */
   var P = {
+    home: '<path d="M3.5 10.5L12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
+    bookmark: '<path d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4V5a1 1 0 0 1 1-1z"/>',
+    'bookmark-filled': '<path fill="currentColor" stroke="none" d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4V5a1 1 0 0 1 1-1z"/>',
+    flame: '<path d="M12 3s5.5 4.4 5.5 9.5A5.5 5.5 0 0 1 12 18a5.5 5.5 0 0 1-5.5-5.5c0-2 .8-3.7 1.8-5 .2 1.4 1 2.4 2 2.8C10.8 7.8 11 5.4 12 3z"/><path d="M12 21v-3"/>',
+    layers: '<path d="M12 3.5l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
     menu: '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
@@ -148,19 +153,31 @@
   }
 
   function gameCard(g) {
-    var plats = (g.platforms || []).map(function (p) { return '<span title="' + esc((platBySlug(p) || {}).name || p) + '">' + platIcon(p) + '</span>'; }).join('');
-    var topBadge = '';
-    if (g.status && g.status !== 'published') topBadge = statusBadge(g.status);
-    else if (g.featured) topBadge = '<span class="badge solid-dark">' + ic('star') + ' แนะนำ</span>';
-    else if (newBadge(g)) topBadge = '<span class="badge grad">ใหม่</span>';
+    var dev = (S.developer(g.developer) || {}).name || '';
+    var badge;
+    if (g.status && g.status !== 'published') badge = statusBadge(g.status);
+    else if (g.featured) badge = '<span class="g-badge featured"><span class="dot"></span>แนะนำ</span>';
+    else if (newBadge(g)) badge = '<span class="g-badge new"><span class="dot"></span>อัปเดตใหม่</span>';
+    else badge = '<span class="g-badge live"><span class="dot"></span>เผยแพร่แล้ว</span>';
+    var saved = isBookmarked(g.slug);
     return '<article class="game-card" data-slug="' + esc(g.slug) + '">' +
-      '<div class="game-cover">' + coverBlock(g, topBadge + '<div class="platforms">' + plats + '</div><span class="play-hint">' + ic('play') + ' ทดลองเล่น</span>') + '</div>' +
+      '<div class="game-cover">' + coverBlock(g, badge +
+        '<button type="button" class="g-bookmark' + (saved ? ' saved' : '') + '" data-bookmark="' + esc(g.slug) + '" aria-label="บันทึกเกม ' + esc(g.title) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + ic(saved ? 'bookmark-filled' : 'bookmark') + '</button>') + '</div>' +
       '<div class="game-body">' +
         '<h3><a href="' + gameUrl(g.slug) + '">' + esc(g.title) + '</a></h3>' +
-        '<div class="thai">' + esc(g.titleTh || U.catName(g.category)) + '</div>' +
-        '<div class="game-meta"><span class="dev">' + esc((S.developer(g.developer) || {}).name || '') + '</span>' +
-          '<span class="likes">' + ic('heart') + ' ' + fmtNum(g.likes) + '</span></div>' +
+        '<div class="game-sub">' + esc(dev) + ' <span aria-hidden="true">·</span> ' + esc(catName(g.category)) + '</div>' +
       '</div></article>';
+  }
+
+  /* ---------- bookmarks (localStorage) ---------- */
+  var BM_KEY = 'playthai_bookmarks_v1';
+  function getBookmarks() { try { var a = JSON.parse(localStorage.getItem(BM_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function isBookmarked(slug) { return getBookmarks().indexOf(slug) >= 0; }
+  function toggleBookmark(slug) {
+    var list = getBookmarks(), i = list.indexOf(slug);
+    if (i >= 0) list.splice(i, 1); else list.push(slug);
+    try { localStorage.setItem(BM_KEY, JSON.stringify(list)); } catch (e) {}
+    return i < 0;
   }
 
   var STATUS = {
@@ -183,7 +200,7 @@
 
   /* ---------- theme ---------- */
   var THEME_KEY = 'playthai_theme';
-  function getTheme() { try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; } }
+  function getTheme() { try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; } }
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
@@ -241,11 +258,24 @@
     var host = $('#site-header'); if (!host) return;
     var page = document.body.getAttribute('data-page') || '';
     var user = S.currentUser();
-    var nav = NAV.slice();
-    if (user && (user.role === 'admin' || user.role === 'moderator')) nav.push({ key: 'admin', href: 'admin.html', label: 'หลังบ้าน', match: ['admin'] });
-    var links = nav.map(function (n) {
+
+    var mainNav = [
+      { key: 'home', href: 'index.html', label: 'หน้าแรก', icon: 'home', match: ['home'] },
+      { key: 'games', href: 'games.html', label: 'สำรวจ', icon: 'compass', match: ['games', 'game'] },
+      { key: 'projects', href: 'games.html?featured=1', label: 'โปรเจกต์', icon: 'layers', match: [] },
+      { key: 'developers', href: 'developers.html', label: 'นักพัฒนา', icon: 'users', match: ['developers', 'developer'] },
+      { key: 'studio', href: 'studio.html', label: 'Creator Studio', icon: 'dashboard', match: ['studio'] },
+      { key: 'saved', href: 'games.html?bookmarked=1', label: 'ที่บันทึกไว้', icon: 'bookmark', match: [] }
+    ];
+    if (user && (user.role === 'admin' || user.role === 'moderator')) mainNav.push({ key: 'admin', href: 'admin.html', label: 'หลังบ้าน', icon: 'shield', match: ['admin'] });
+
+    var mainLinks = mainNav.map(function (n) {
       var active = page === n.key || (n.match && n.match.indexOf(page) >= 0);
-      return '<a href="' + n.href + '"' + (active ? ' class="active" aria-current="page"' : '') + '>' + esc(n.label) + '</a>';
+      return '<a href="' + n.href + '"' + (active ? ' class="active" aria-current="page"' : '') + '>' + ic(n.icon) + '<span>' + esc(n.label) + '</span></a>';
+    }).join('');
+
+    var catLinks = D.categories.slice(0, 6).map(function (c) {
+      return '<a href="games.html?cat=' + encodeURIComponent(c.slug) + '">' + ic(c.icon) + '<span>' + esc(c.name) + '</span></a>';
     }).join('');
 
     var authArea;
@@ -257,47 +287,69 @@
             '<div class="dropdown-head"><strong>' + esc(user.name) + '</strong><small>' + esc(user.email) + '</small></div>' +
             (user.role === 'creator' || user.role === 'admin' ? '<a href="studio.html">' + ic('dashboard') + ' Creator Studio</a>' : '') +
             (user.role === 'admin' || user.role === 'moderator' ? '<a href="admin.html">' + ic('shield') + ' หลังบ้านผู้ดูแล</a>' : '') +
-            (user.role === 'player' ? '<a href="games.html">' + ic('search') + ' ค้นหาเกม</a>' : '') +
+            '<a href="games.html?bookmarked=1">' + ic('bookmark') + ' ที่บันทึกไว้</a>' +
             '<button type="button" id="logoutBtn" class="danger">' + ic('logout') + ' ออกจากระบบ</button>' +
           '</div>' +
         '</div>';
     } else {
-      authArea = '<a href="login.html" class="btn btn-ghost header-login">เข้าสู่ระบบ</a><a href="register.html" class="btn btn-primary header-cta">สมัครสมาชิกฟรี</a>';
+      authArea = '<a href="login.html" class="btn btn-ghost header-login">เข้าสู่ระบบ</a><a href="register.html" class="btn btn-primary header-cta">สมัครสมาชิก</a>';
     }
 
     var logo =
-      '<a class="logo" href="index.html" aria-label="PLAY-THAI หน้าแรก">' +
-        '<span class="logo-mark">' + ic('play') + '</span>' +
-        '<span class="logo-text"><span class="logo-word">PLAY<span class="brand-accent">-THAI</span></span><small>AI GAME DISCOVERY · THAILAND</small></span>' +
+      '<a class="sb-logo" href="index.html" aria-label="PLAY-THAI หน้าแรก">' +
+        '<span class="sb-logo-mark">' + ic('play') + '</span>' +
+        '<span class="sb-logo-text"><b>PLAY-<span>THAI</span></b></span>' +
       '</a>';
 
-    host.className = 'site-header';
+    host.className = 'site-header app-shell';
     host.innerHTML =
-      '<div class="topbar">' +
-        '<div class="topbar-inner">' +
-          '<div class="topbar-info">' +
-            '<span class="topbar-item">ศูนย์รวมเกมที่สร้างด้วย AI ในประเทศไทย</span>' +
-            '<span class="topbar-sep" aria-hidden="true"></span>' +
-            '<span class="topbar-item">ลงเกมฟรีสำหรับนักพัฒนา · ตรวจสอบทุกเกมก่อนเผยแพร่</span>' +
-          '</div>' +
-          '<div class="topbar-links"><span class="topbar-lang">' + ic('globe') + ' ภาษาไทย</span></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="header-inner">' +
-        '<button class="icon-btn nav-toggle" id="navToggle" aria-label="เปิดเมนู" aria-expanded="false">' + ic('menu') + '</button>' +
-        logo +
-        '<nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">' + links + '</nav>' +
-        '<div class="header-actions">' +
-          '<a href="games.html" class="icon-btn" title="ค้นหาเกม" aria-label="ค้นหาเกม">' + ic('search') + '</a>' +
+      '<aside class="app-sidebar" id="appSidebar" aria-label="เมนูด้านข้าง">' + logo +
+        '<div class="sb-label">เมนูหลัก</div>' +
+        '<nav class="sb-nav" aria-label="เมนูหลัก">' + mainLinks + '</nav>' +
+        '<div class="sb-label">แนวเกม</div>' +
+        '<nav class="sb-nav sb-cats" aria-label="แนวเกม">' + catLinks + '</nav>' +
+        '<div class="sb-spacer"></div>' +
+        '<div class="sb-label">เพิ่มเติม</div>' +
+        '<nav class="sb-nav" aria-label="เพิ่มเติม">' +
+          '<a href="articles.html"' + (page === 'articles' || page === 'article' ? ' class="active"' : '') + '>' + ic('book') + '<span>บทความ</span></a>' +
+          '<a href="index.html#about">' + ic('info') + '<span>เกี่ยวกับเรา</span></a>' +
+        '</nav>' +
+      '</aside>' +
+      '<div class="sb-backdrop" id="sbBackdrop"></div>' +
+      '<header class="app-topbar">' +
+        '<button class="icon-btn sb-toggle" id="navToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">' + ic('menu') + '</button>' +
+        '<form class="topbar-search" id="topbarSearch" role="search">' +
+          '<span class="ts-ico" aria-hidden="true">' + ic('search') + '</span>' +
+          '<label class="sr-only" for="topbarSearchInput">ค้นหาเกม สตูดิโอ หรือแนวเกม</label>' +
+          '<input id="topbarSearchInput" type="search" placeholder="ค้นหาเกม สตูดิโอ แนวเกม..." autocomplete="off">' +
+          '<kbd>/</kbd>' +
+        '</form>' +
+        '<div class="topbar-actions">' +
+          '<span class="lang-pill" title="ภาษาไทย">' + ic('globe') + ' <b>TH</b></span>' +
           '<button class="icon-btn" id="themeToggle" type="button" title="สลับโหมด" aria-label="สลับโหมด"></button>' +
           authArea +
         '</div>' +
-      '</div>';
+      '</header>';
 
-    var nt = $('#navToggle'), mn = $('#mainNav');
-    if (nt && mn) nt.addEventListener('click', function () {
-      var open = mn.classList.toggle('open'); nt.setAttribute('aria-expanded', open ? 'true' : 'false'); nt.innerHTML = ic(open ? 'x' : 'menu');
-    });
+    var sb = $('#appSidebar'), bd = $('#sbBackdrop'), nt = $('#navToggle');
+    function closeSb() { if (!sb) return; sb.classList.remove('open'); if (bd) bd.classList.remove('open'); if (nt) { nt.setAttribute('aria-expanded', 'false'); nt.innerHTML = ic('menu'); } }
+    function toggleSb() {
+      if (!sb) return;
+      var open = sb.classList.toggle('open'); if (bd) bd.classList.toggle('open', open);
+      if (nt) { nt.setAttribute('aria-expanded', open ? 'true' : 'false'); nt.innerHTML = ic(open ? 'x' : 'menu'); }
+    }
+    if (nt) nt.addEventListener('click', toggleSb);
+    if (bd) bd.addEventListener('click', closeSb);
+
+    var ts = $('#topbarSearch'), ti = $('#topbarSearchInput');
+    if (ts && ti) {
+      ts.addEventListener('submit', function (e) { e.preventDefault(); var q = ti.value.trim(); location.href = 'games.html' + (q ? '?q=' + encodeURIComponent(q) : ''); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); ti.focus(); }
+        if (e.key === 'Escape') closeSb();
+      });
+    }
+
     var tt = $('#themeToggle'); if (tt) tt.addEventListener('click', toggleTheme);
     var chip = $('#userChip'), dd = $('#userDropdown');
     if (chip && dd) {
@@ -317,7 +369,7 @@
       '<div class="container">' +
         '<div class="footer-grid">' +
           '<div class="brand-col">' +
-            '<a class="logo" href="index.html"><span class="logo-mark">' + ic('play') + '</span><span class="logo-text"><span class="logo-word">PLAY<span class="brand-accent">-THAI</span></span><small>AI GAME DISCOVERY · THAILAND</small></span></a>' +
+            '<a class="logo" href="index.html"><span class="logo-mark">' + ic('play') + '</span><span class="logo-text"><span class="logo-word">PLAY<span class="brand-accent">-THAI</span></span></span></a>' +
             '<p>' + esc(D.brand.tagline) + ' — ค้นพบเกมใหม่ ทดลองเล่นจากต้นทาง และติดตามนักสร้างสรรค์ไทยได้ในที่เดียว</p>' +
             '<div class="footer-tags"><span>ลงเกมฟรี</span><span>ตรวจสอบก่อนเผยแพร่</span><span>ลิงก์ต้นทาง</span></div>' +
           '</div>' +
@@ -379,6 +431,7 @@
     avatarMarkup: avatarMarkup, devAvatar: devAvatar, initials: initials, avatarColor: avatarColor,
     coverBlock: coverBlock, gameCard: gameCard, statusBadge: statusBadge, stars: stars, STATUS: STATUS,
     toast: toast, openModal: openModal, closeModal: closeModal,
+    isBookmarked: isBookmarked, toggleBookmark: toggleBookmark, getBookmarks: getBookmarks,
     toggleTheme: toggleTheme, applyTheme: applyTheme, getTheme: getTheme,
     requireLogin: requireLogin, requireRole: requireRole,
     renderHeader: renderHeader, renderFooter: renderFooter
@@ -388,5 +441,16 @@
   document.addEventListener('DOMContentLoaded', function () {
     renderHeader();
     renderFooter();
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-bookmark]') : null;
+      if (!btn) return;
+      e.preventDefault(); e.stopPropagation();
+      var slug = btn.getAttribute('data-bookmark');
+      var saved = toggleBookmark(slug);
+      btn.classList.toggle('saved', saved);
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.innerHTML = ic(saved ? 'bookmark-filled' : 'bookmark');
+      toast(saved ? 'บันทึกไว้ในรายการของคุณแล้ว' : 'นำออกจากรายการที่บันทึกไว้แล้ว', saved ? 'success' : 'info');
+    });
   });
 })();

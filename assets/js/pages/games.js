@@ -4,7 +4,7 @@
   var D = window.GV_DATA, S = window.GV, U = window.GVUI;
   var $ = U.$, $$ = U.$$, esc = U.esc, ic = U.ic;
 
-  var state = { q: '', cat: '', platforms: [], method: '', ai: false, featured: false, sort: 'new', dev: '' };
+  var state = { q: '', cat: '', platforms: [], method: '', ai: false, featured: false, sort: 'new', dev: '', bookmarked: false };
 
   document.addEventListener('DOMContentLoaded', function () {
     $('#emptyBig').innerHTML = ic('search');
@@ -43,6 +43,7 @@
     state.ai = p.get('ai') === '1';
     state.featured = p.get('featured') === '1';
     state.dev = p.get('dev') || '';
+    state.bookmarked = p.get('bookmarked') === '1';
     var sort = p.get('sort') || '';
     if (p.get('filter') === 'new') sort = 'new';
     if (p.get('filter') === 'trending') sort = 'popular';
@@ -58,7 +59,9 @@
     $('#sortSelect').value = state.sort;
 
     // contextual headings
-    if (state.sort === 'new' && (p.get('filter') === 'new' || p.get('sort') === 'new') && !state.q && !state.cat && !state.method && !state.platforms.length) {
+    if (state.bookmarked) {
+      $('#discoverTitle').textContent = 'ที่บันทึกไว้'; $('#discoverSubtitle').textContent = 'เกมที่คุณกดบุ๊กมาร์กไว้ (บันทึกในเบราว์เซอร์นี้)';
+    } else if (state.sort === 'new' && (p.get('filter') === 'new' || p.get('sort') === 'new') && !state.q && !state.cat && !state.method && !state.platforms.length) {
       $('#discoverTitle').textContent = 'เกมใหม่ล่าสุด'; $('#discoverSubtitle').textContent = 'เกมที่เพิ่งเปิดตัวบน PLAY-THAI เรียงจากใหม่สุดก่อน';
     } else if (state.sort === 'popular' && (p.get('filter') === 'trending' || p.get('sort') === 'popular') && !state.q && !state.cat && !state.method) {
       $('#discoverTitle').textContent = 'เกมยอดนิยม'; $('#discoverSubtitle').textContent = 'จัดอันดับจากจำนวนครั้งที่ผู้เล่นคลิกไปทดลองเล่นจากต้นทาง';
@@ -101,7 +104,7 @@
   }
 
   function clearAll() {
-    state = { q: '', cat: '', platforms: [], method: '', ai: false, featured: false, sort: 'new', dev: '' };
+    state = { q: '', cat: '', platforms: [], method: '', ai: false, featured: false, sort: 'new', dev: '', bookmarked: false };
     $('#searchInput').value = '';
     var all = document.querySelector('#catFilter input[value=""]'); if (all) all.checked = true;
     $$('#platformFilter input').forEach(function (c) { c.checked = false; });
@@ -121,6 +124,7 @@
     if (state.ai) p.set('ai', '1');
     if (state.featured) p.set('featured', '1');
     if (state.dev) p.set('dev', state.dev);
+    if (state.bookmarked) p.set('bookmarked', '1');
     if (state.sort && state.sort !== 'new') p.set('sort', state.sort);
     var qs = p.toString();
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
@@ -135,6 +139,7 @@
     if (state.ai && !g.aiGameplay) return false;
     if (state.featured && !g.featured) return false;
     if (state.dev && g.developer !== state.dev) return false;
+    if (state.bookmarked && !U.isBookmarked(g.slug)) return false;
     if (state.q) {
       var q = state.q.toLowerCase();
       var dev = S.developer(g.developer) || {};
@@ -164,6 +169,7 @@
     if (state.ai) chips.push(chip('มี AI ในกลไกการเล่น', 'ai'));
     if (state.featured) chips.push(chip('เกมแนะนำ', 'featured'));
     if (state.dev) { var d = S.developer(state.dev); chips.push(chip('นักพัฒนา: ' + (d ? d.name : state.dev), 'dev')); }
+    if (state.bookmarked) chips.push(chip('ที่บันทึกไว้', 'bookmarked'));
     var wrap = $('#activeFilters');
     wrap.innerHTML = chips.length ? chips.join('') + '<button type="button" class="chip" data-clear="all">' + ic('x') + ' ล้างทั้งหมด</button>' : '';
     $$('[data-remove]', wrap).forEach(function (b) {
@@ -190,6 +196,7 @@
     else if (key === 'ai') { state.ai = false; $('#aiGameplayFilter').checked = false; }
     else if (key === 'featured') { state.featured = false; $('#featuredFilter').checked = false; }
     else if (key === 'dev') { state.dev = ''; }
+    else if (key === 'bookmarked') { state.bookmarked = false; }
     else if (key.indexOf('platform:') === 0) {
       var slug = key.split(':')[1];
       state.platforms = state.platforms.filter(function (p) { return p !== slug; });
