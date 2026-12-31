@@ -1527,7 +1527,11 @@ a { color: inherit; }
 .about-section, .features-section { background: transparent; }
 .cta-band { background: linear-gradient(135deg, #10284f, #0c1c36); border-color: #1e355f; color: #fff; }
 .quote-banner { background: linear-gradient(120deg, #10284f, #0b1b34); color: #fff; }
-.showcase-banner { background: var(--card-bg); border-color: var(--card-border); }
+.showcase-banner { background: linear-gradient(120deg, #10284f 0%, #0c1c36 100%); border-color: #1e355f; color: #fff; }
+.showcase-banner h2, .showcase-copy h2 { color: #fff; }
+.showcase-copy .eyebrow { color: #fbbf24; }
+.showcase-copy > p:not(.sc-sub) { color: rgba(255, 255, 255, .8); }
+.showcase-copy .sc-sub { color: #fbbf24; }
 .site-footer { background: var(--footer-bg); border-top: 1px solid var(--border); color: var(--footer-text); }
 .footer-grid h4 { color: #fff; }
 .footer-grid a { color: var(--footer-text); }
