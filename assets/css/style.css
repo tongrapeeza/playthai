@@ -1567,3 +1567,32 @@ html[data-theme="light"] .topbar-search input { color: var(--text); }
   .game-grid { grid-template-columns: 1fr; }
   .section { padding: 34px 0; }
 }
+
+/* ==========================================================================
+   Mobile fixes (small screens)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .app-topbar { padding: 0 10px; gap: 6px; }
+  .app-topbar .sb-toggle { width: 34px; height: 34px; flex-shrink: 0; }
+  .topbar-search { flex: 1 1 0; min-width: 0; height: 38px; padding: 0 8px; gap: 6px; }
+  .topbar-search kbd { display: none; }
+  .topbar-search input { min-width: 0; font-size: 13px; }
+  .topbar-search .ts-ico .ic { width: 16px; height: 16px; }
+  .topbar-actions { gap: 4px; flex-shrink: 0; }
+  .app-topbar .icon-btn { width: 34px; height: 34px; }
+  .app-topbar .header-cta { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; }
+  .app-topbar .header-login { display: none; }
+  .hero-banner { height: auto; min-height: 250px; padding: 24px 0 46px; }
+  .hb-content { position: relative; left: 0; top: 0; transform: none; padding: 0 18px; max-width: none; }
+  .hero-banner h1 { font-size: clamp(28px, 9vw, 40px); overflow-wrap: anywhere; }
+  .hb-actions .btn-lg { padding: 11px 18px; font-size: 14px; }
+  .proj-head { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .proj-title { font-size: 22px; }
+  .game-card .game-body h3 { font-size: 16px; overflow-wrap: anywhere; }
+  .sb-logo { margin-bottom: 14px; }
+  .container { width: calc(100% - 24px); }
+}
+@media (max-width: 380px) {
+  .app-topbar .header-cta { padding: 6px 9px; font-size: 12px; }
+  .topbar-search input::placeholder { color: transparent; }
+}
