@@ -67,9 +67,51 @@
     if (!feat.length) feat = games.slice(0, 4);
     $('#featuredGrid').innerHTML = feat.slice(0, 4).map(function (g) { return U.gameCard(g); }).join('');
 
-    // ---- new: latest published
-    var fresh = games.slice().sort(function (a, b) { return new Date(b.publishedAt) - new Date(a.publishedAt); }).slice(0, 4);
-    $('#newGrid').innerHTML = fresh.map(function (g) { return U.gameCard(g); }).join('');
+    // ---- new games (list layout)
+    var fresh = games.slice().sort(function (a, b) { return new Date(b.publishedAt) - new Date(a.publishedAt); }).slice(0, 5);
+    $('#newList').innerHTML = fresh.map(function (g) {
+      var dev = S.developer(g.developer) || {};
+      var plats = (g.platforms || []).map(function (p) { return '<span title="' + esc(U.platShort(p)) + '">' + U.platIcon(p) + '</span>'; }).join('');
+      var saved = U.isBookmarked(g.slug);
+      return '<article class="nl-item">' +
+        '<a class="nl-link" href="' + U.gameUrl(g.slug) + '">' +
+          '<span class="nl-thumb">' + U.coverBlock(g) + '</span>' +
+          '<span class="nl-body">' +
+            '<strong class="nl-title">' + esc(g.title) + '</strong>' +
+            '<span class="nl-sub">' + esc(dev.name || '') + ' <i>·</i> ' + esc(U.catName(g.category)) + '</span>' +
+            '<span class="nl-meta"><span>' + (g.playClicks ? 'คลิกเล่น ' + U.fmtNum(g.playClicks) + ' ครั้ง' : 'ยังไม่มีคนกดเล่น') + '</span><span class="nl-plats">' + plats + '</span></span>' +
+          '</span>' +
+          '<span class="nl-go" aria-hidden="true">' + ic('play') + '</span>' +
+        '</a>' +
+        '<button type="button" class="nl-bookmark' + (saved ? ' saved' : '') + '" data-bookmark="' + esc(g.slug) + '" aria-label="บันทึกเกม ' + esc(g.title) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + ic(saved ? 'bookmark-filled' : 'bookmark') + '</button>' +
+      '</article>';
+    }).join('');
+
+    // ---- categories grid
+    var CAT_TONES = 9;
+    $('#catGrid').innerHTML = D.categories.map(function (c, i) {
+      var count = games.filter(function (g) { return (g.categories || [g.category]).indexOf(c.slug) >= 0; }).length;
+      return '<a class="gcat-tile gcat-c' + (i % CAT_TONES) + '" href="games.html?cat=' + encodeURIComponent(c.slug) + '">' +
+        '<span class="gcat-art"><span class="gcat-ico">' + ic(c.icon) + '</span></span>' +
+        '<strong>' + esc(c.name) + '</strong>' +
+        '<small>' + count + ' เกม</small>' +
+      '</a>';
+    }).join('') +
+    '<a class="gcat-tile gcat-all" href="games.html">' +
+      '<span class="gcat-art"><span class="gcat-ico">' + ic('layers') + '</span></span>' +
+      '<strong>ดูทุกแนว</strong>' +
+      '<small>' + games.length + ' เกม</small>' +
+    '</a>';
+
+    // ---- trending this week (ranked list)
+    var weekTop = games.slice().sort(function (a, b) { return (b.playClicks || 0) - (a.playClicks || 0); }).slice(0, 5);
+    $('#rankList').innerHTML = weekTop.map(function (g, i) {
+      return '<a class="rank-item" href="' + U.gameUrl(g.slug) + '">' +
+        '<span class="rank-no">' + (i + 1) + '</span>' +
+        '<span class="rank-thumb">' + U.coverBlock(g) + '</span>' +
+        '<span class="rank-body"><strong>' + esc(g.title) + '</strong><small>คลิกเล่น ' + U.fmtNum(g.playClicks || 0) + ' ครั้งใน 7 วัน</small></span>' +
+      '</a>';
+    }).join('');
 
     // ---- articles
     $('#homeArticles').innerHTML = D.articles.slice(0, 3).map(function (a) {
