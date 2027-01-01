@@ -1736,27 +1736,31 @@ html[data-theme="dark"] .fs-btn.fs-large { color: #7cc8ff; }
 }
 
 /* ==========================================================================
-   Hero intro (headline + search) above "โปรเจกต์มาแรง"
+   Hero intro card (headline + search) above "โปรเจกต์มาแรง"
    ========================================================================== */
-.hero-intro {
-  position: relative; overflow: hidden; padding: 46px 0 40px; margin-top: 8px;
-  color: #fff;
+.hero-intro { padding: 16px 0 0; background: none; border: 0; color: #fff; }
+.hero-intro .container {
+  position: relative; overflow: hidden; padding: 40px 48px 36px; border-radius: 20px;
   background:
-    radial-gradient(520px 300px at 90% 0%, rgba(59, 167, 247, .22), transparent 70%),
-    radial-gradient(420px 280px at 0% 100%, rgba(251, 191, 36, .12), transparent 70%),
+    radial-gradient(520px 300px at 92% 0%, rgba(59, 167, 247, .2), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(251, 191, 36, .14), transparent 70%),
     linear-gradient(120deg, #0b1c3a 0%, #0a1730 55%, #081326 100%);
-  border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);
+  border: 1px solid var(--card-border); box-shadow: var(--shadow-md);
 }
-.hero-intro-copy { max-width: 760px; }
+.hero-intro .container::before {
+  content: ""; position: absolute; right: -90px; top: -110px; width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, .18), transparent 68%); pointer-events: none;
+}
+.hero-intro-copy { position: relative; max-width: 720px; }
 .hero-intro h1 {
-  margin: 0 0 16px; font-family: var(--font-head); font-weight: 800;
-  font-size: clamp(32px, 4.4vw, 58px); line-height: 1.16; letter-spacing: -.01em; color: #fff;
+  margin: 0 0 14px; font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(30px, 3.9vw, 52px); line-height: 1.16; letter-spacing: -.01em; color: #fff;
   text-shadow: 0 2px 24px rgba(0, 0, 0, .3);
 }
 .hero-intro h1 .hl { color: #fbbf24; }
-.hero-intro-lead { max-width: 640px; margin: 0 0 24px; font-size: clamp(14.5px, 1.25vw, 16.5px); line-height: 1.85; color: rgba(255, 255, 255, .82); }
+.hero-intro-lead { max-width: 640px; margin: 0 0 22px; font-size: clamp(14.5px, 1.2vw, 16px); line-height: 1.85; color: rgba(255, 255, 255, .82); }
 .hero-intro-search {
-  display: flex; align-items: center; gap: 8px; max-width: 620px; margin: 0 0 20px; padding: 6px 6px 6px 18px;
+  display: flex; align-items: center; gap: 8px; max-width: 600px; margin: 0 0 18px; padding: 6px 6px 6px 18px;
   background: rgba(255, 255, 255, .97); border: 1px solid transparent; border-radius: 999px;
   box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .65);
 }
@@ -1765,18 +1769,30 @@ html[data-theme="dark"] .fs-btn.fs-large { color: #7cc8ff; }
 .hero-intro-search .his-ico .ic { width: 19px; height: 19px; vertical-align: 0; }
 .hero-intro-search input { flex: 1; min-width: 0; padding: 9px 4px; border: 0; outline: none; background: transparent; color: #10203f; font-size: 15px; }
 .hero-intro-search input::placeholder { color: #6b7c99; }
+.hero-intro-search .btn,
+.hero-intro-cta .btn-primary {
+  background: linear-gradient(180deg, #f7c044 0%, #eda924 100%); color: #1b1300; border-color: #e3a11e;
+  box-shadow: 0 10px 20px -10px rgba(210, 146, 20, .7), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.hero-intro-search .btn:hover,
+.hero-intro-cta .btn-primary:hover { background: linear-gradient(180deg, #f9cb5c 0%, #f0b235 100%); border-color: #e3a11e; }
 .hero-intro-search .btn { padding: 10px 22px; }
 .hero-intro-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
 .hero-intro-cta .btn-lg { padding: 12px 22px; border-radius: 12px; }
-.hero-intro-cta .btn-outline-light { background: rgba(8, 16, 30, .45); border-color: rgba(255, 255, 255, .28); color: #fff; }
-.hero-intro-cta .btn-outline-light:hover { background: rgba(255, 255, 255, .12); }
+.hero-intro-cta .btn-outline-light { background: rgba(8, 16, 30, .55); border-color: rgba(255, 255, 255, .26); color: #fff; }
+.hero-intro-cta .btn-outline-light:hover { background: rgba(255, 255, 255, .12); color: #fff; }
 .hero-intro-meta { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0; padding: 0; font-size: 13.5px; color: rgba(255, 255, 255, .86); }
 .hero-intro-meta li { display: inline-flex; align-items: center; gap: 8px; }
 .hero-intro-meta .him-ico { display: inline-flex; color: #fbbf24; }
 .hero-intro-meta .him-ico .ic { width: 17px; height: 17px; vertical-align: 0; }
 
+@media (max-width: 900px) {
+  .hero-intro .container { padding: 30px 26px 28px; border-radius: 18px; }
+}
 @media (max-width: 640px) {
-  .hero-intro { padding: 30px 0 28px; }
+  .hero-intro { padding-top: 12px; }
+  .hero-intro .container { padding: 24px 18px 22px; border-radius: 16px; }
+  .hero-intro h1 { font-size: clamp(26px, 8vw, 34px); }
   .hero-intro-search { padding: 5px 5px 5px 13px; gap: 6px; }
   .hero-intro-search input { font-size: 14px; }
   .hero-intro-search .btn { padding: 9px 14px; font-size: 13px; }
