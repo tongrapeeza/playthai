@@ -12,6 +12,14 @@
     var hbSpark = $('#hbSpark'); if (hbSpark) hbSpark.innerHTML = ic('sparkle');
     var projFlame = $('#projFlame'); if (projFlame) projFlame.innerHTML = ic('flame');
 
+    // ---- hero intro search
+    var hiForm = $('#heroSearch');
+    if (hiForm) hiForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = $('#heroSearchInput').value.trim();
+      location.href = 'games.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+    });
+
     // ---- hero banner carousel
     var heroEl = $('#heroBanner');
     if (heroEl) {
