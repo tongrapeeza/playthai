@@ -2016,3 +2016,21 @@ html[data-theme="light"] .tn-nav {
   .tn-top .lang-pill { padding: 3px 5px; font-size: 11px; }
   .tn-top .lang-pill .ic { width: 14px; height: 14px; }
 }
+
+/* Category tiles with real artwork images */
+.gcat-art { overflow: hidden; background: var(--surface-2); }
+.gcat-art::before { display: none; }
+.gcat-art::after {
+  display: block; inset: 0; width: auto; height: auto; border-radius: 0; left: 0; top: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, rgba(6, 14, 28, .28) 0%, rgba(6, 14, 28, 0) 42%, rgba(6, 14, 28, .35) 100%);
+}
+.gcat-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.gcat-tile:hover .gcat-art img { transform: scale(1.08); }
+.gcat-ico {
+  position: absolute; left: 10px; top: 10px; z-index: 2; width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center; background: rgba(6, 14, 28, .58); color: #fff;
+  border: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.gcat-ico .ic { width: 18px; height: 18px; filter: none; }
+.gcat-c0 .gcat-art { background: linear-gradient(135deg, #6d5efc, #b19bff); }
+.gcat-all .gcat-ico { display: none; }

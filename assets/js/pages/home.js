@@ -95,12 +95,27 @@
       '</article>';
     }).join('');
 
-    // ---- categories grid
+    // ---- categories grid (real artwork per genre)
     var CAT_TONES = 9;
+    var CAT_IMGS = {
+      action: 'assets/img/covers/game-knight.jpg',
+      adventure: 'assets/img/covers/game-islands.jpg',
+      puzzle: 'assets/img/covers/game-thai.jpg',
+      rpg: 'assets/img/covers/game-hero.jpg',
+      strategy: 'assets/img/covers/game-space.jpg',
+      simulation: 'assets/img/covers/game-car.jpg',
+      arcade: 'assets/img/covers/game-forest2.jpg',
+      horror: 'assets/img/covers/game-forest.jpg',
+      casual: 'assets/img/covers/game-cat.jpg'
+    };
     $('#catGrid').innerHTML = D.categories.map(function (c, i) {
       var count = games.filter(function (g) { return (g.categories || [g.category]).indexOf(c.slug) >= 0; }).length;
+      var img = CAT_IMGS[c.slug] || '';
       return '<a class="gcat-tile gcat-c' + (i % CAT_TONES) + '" href="games.html?cat=' + encodeURIComponent(c.slug) + '">' +
-        '<span class="gcat-art"><span class="gcat-ico">' + ic(c.icon) + '</span></span>' +
+        '<span class="gcat-art">' +
+          (img ? '<img src="' + esc(img) + '" alt="ภาพประกอบแนว' + esc(c.name) + '" loading="lazy">' : '') +
+          '<span class="gcat-ico">' + ic(c.icon) + '</span>' +
+        '</span>' +
         '<strong>' + esc(c.name) + '</strong>' +
         '<small>' + count + ' เกม</small>' +
       '</a>';
