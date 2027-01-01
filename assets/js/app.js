@@ -307,7 +307,8 @@
     host.className = 'site-header app-shell';
     host.innerHTML =
       '<header class="app-topbar topnav" id="appTopbar">' +
-        '<div class="tn-row tn-top">' + logo +
+        '<div class="tn-row tn-top">' +
+          '<button class="icon-btn sb-toggle" id="navToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="tnNav">' + ic('menu') + '</button>' + logo +
           '<form class="topbar-search" id="topbarSearch" role="search">' +
             '<span class="ts-ico" aria-hidden="true">' + ic('search') + '</span>' +
             '<label class="sr-only" for="topbarSearchInput">ค้นหาเกม สตูดิโอ หรือแนวเกม</label>' +
@@ -324,12 +325,13 @@
             authArea +
           '</div>' +
         '</div>' +
-        '<nav class="tn-row tn-nav" aria-label="เมนูหลัก">' +
+        '<nav class="tn-row tn-nav" id="tnNav" aria-label="เมนูหลัก">' +
           topMain +
           '<span class="tn-sep" aria-hidden="true"></span>' +
           topAbout +
         '</nav>' +
-      '</header>';
+      '</header>' +
+      '<div class="tn-backdrop" id="tnBackdrop"></div>';
 
     function syncHeaderHeight() {
       var bar = document.querySelector('.app-topbar'); if (!bar) return;
@@ -340,34 +342,29 @@
     }
     syncHeaderHeight();
 
-    var SB_KEY = 'playthai_sidebar_collapsed';
-    var sb = $('#appSidebar'), bd = $('#sbBackdrop'), nt = $('#navToggle');
-    function isDesktop() { return window.matchMedia('(min-width: 1025px)').matches; }
-    function applyCollapsed(collapsed) {
-      document.body.classList.toggle('sb-collapsed', !!collapsed);
-      try { localStorage.setItem(SB_KEY, collapsed ? '1' : '0'); } catch (e) {}
+    var tn = $('#tnNav'), tnBtn = $('#navToggle'), tnBack = $('#tnBackdrop');
+    function closeTn() {
+      if (tn) tn.classList.remove('open');
+      if (tnBack) tnBack.classList.remove('open');
+      if (tnBtn) { tnBtn.setAttribute('aria-expanded', 'false'); tnBtn.innerHTML = ic('menu'); }
     }
-    try { if (localStorage.getItem(SB_KEY) === '1') document.body.classList.add('sb-collapsed'); } catch (e) {}
-    function closeSb() { if (!sb) return; sb.classList.remove('open'); if (bd) bd.classList.remove('open'); if (nt) { nt.setAttribute('aria-expanded', 'false'); nt.innerHTML = ic('menu'); } }
-    function toggleSb() {
-      if (!sb) return;
-      if (isDesktop()) {
-        applyCollapsed(!document.body.classList.contains('sb-collapsed'));
-        if (nt) nt.setAttribute('aria-expanded', document.body.classList.contains('sb-collapsed') ? 'false' : 'true');
-        return;
-      }
-      var open = sb.classList.toggle('open'); if (bd) bd.classList.toggle('open', open);
-      if (nt) { nt.setAttribute('aria-expanded', open ? 'true' : 'false'); nt.innerHTML = ic(open ? 'x' : 'menu'); }
+    function toggleTn() {
+      if (!tn) return;
+      var open = tn.classList.toggle('open');
+      if (tnBack) tnBack.classList.toggle('open', open);
+      if (tnBtn) { tnBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); tnBtn.innerHTML = ic(open ? 'x' : 'menu'); }
     }
-    if (nt) nt.addEventListener('click', toggleSb);
-    if (bd) bd.addEventListener('click', closeSb);
+    if (tnBtn) tnBtn.addEventListener('click', toggleTn);
+    if (tnBack) tnBack.addEventListener('click', closeTn);
+    window.addEventListener('resize', function () { if (window.innerWidth > 1024) closeTn(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTn(); });
 
     var ts = $('#topbarSearch'), ti = $('#topbarSearchInput');
     if (ts && ti) {
       ts.addEventListener('submit', function (e) { e.preventDefault(); var q = ti.value.trim(); location.href = 'games.html' + (q ? '?q=' + encodeURIComponent(q) : ''); });
       document.addEventListener('keydown', function (e) {
         if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); ti.focus(); }
-        if (e.key === 'Escape') closeSb();
+        if (e.key === 'Escape') closeTn();
       });
     }
 
