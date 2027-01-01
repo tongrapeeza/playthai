@@ -300,9 +300,9 @@
 
     var topMain = mainNav.map(function (n) {
       var active = page === n.key || (n.match && n.match.indexOf(page) >= 0);
-      return '<a href="' + n.href + '"' + (active ? ' class="active" aria-current="page"' : '') + '>' + esc(n.label) + '</a>';
+      return '<a href="' + n.href + '"' + (active ? ' class="active" aria-current="page"' : '') + '>' + ic(n.icon) + '<span>' + esc(n.label) + '</span></a>';
     }).join('');
-    var topAbout = '<a href="about.html"' + (page === 'about' ? ' class="active" aria-current="page"' : '') + '>เกี่ยวกับ PLAY-THAI</a>';
+    var topAbout = '<a href="about.html"' + (page === 'about' ? ' class="active" aria-current="page"' : '') + '>' + ic('info') + '<span>เกี่ยวกับ PLAY-THAI</span></a>';
 
     host.className = 'site-header app-shell';
     host.innerHTML =

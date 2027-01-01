@@ -1907,3 +1907,53 @@ section[id], .section[id], [id^="about"], #about, #features, #why, #categories, 
   .tn-top .sb-toggle .ic { width: 17px; height: 17px; }
   .tn-top .topbar-actions .icon-btn { width: 30px; height: 32px; }
 }
+
+/* ==========================================================================
+   Prominent top navigation styling (icons, pill buttons, accent bar)
+   ========================================================================== */
+.tn-nav {
+  gap: 6px; padding: 7px 20px; min-height: 48px; height: auto;
+  background: linear-gradient(90deg, rgba(59, 167, 247, .13) 0%, rgba(59, 167, 247, .04) 42%, rgba(251, 191, 36, .09) 100%);
+  border-top: 1px solid var(--border);
+}
+html[data-theme="light"] .tn-nav {
+  background: linear-gradient(90deg, rgba(31, 122, 224, .10) 0%, rgba(31, 122, 224, .03) 45%, rgba(227, 161, 30, .10) 100%);
+}
+.tn-nav a {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 999px; border: 1px solid transparent;
+  font-size: 14px; font-weight: 600; color: var(--text-2); letter-spacing: 0;
+  transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.tn-nav a .ic { width: 16px; height: 16px; vertical-align: 0; opacity: .85; flex-shrink: 0; }
+.tn-nav a:hover {
+  background: var(--surface); color: var(--heading); border-color: var(--border);
+  transform: translateY(-1px); box-shadow: var(--shadow-sm);
+}
+.tn-nav a.active {
+  background: linear-gradient(180deg, #4db5ff, #2f97ec); color: #04121f !important;
+  border-color: #2f97ec; font-weight: 700;
+  box-shadow: 0 10px 20px -10px rgba(47, 151, 236, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tn-nav a.active .ic { opacity: 1; }
+.tn-sep { height: 22px; margin: 0 6px; background: var(--border-strong); opacity: .8; }
+
+@media (max-width: 1024px) {
+  .tn-nav { padding: 4px 14px; }
+  .tn-nav.open {
+    gap: 4px; padding: 12px 14px 16px;
+    background: var(--bg-2);
+  }
+  .tn-nav.open a {
+    justify-content: flex-start; gap: 10px; width: 100%;
+    padding: 12px 14px; border-radius: 12px; font-size: 15px;
+    background: transparent; border-color: transparent; box-shadow: none; transform: none;
+  }
+  .tn-nav.open a .ic { width: 19px; height: 19px; opacity: .9; }
+  .tn-nav.open a:hover { background: var(--surface-2); border-color: transparent; transform: none; box-shadow: none; }
+  .tn-nav.open a.active {
+    background: linear-gradient(90deg, #4db5ff, #2f97ec); color: #04121f !important;
+    box-shadow: 0 10px 20px -12px rgba(47, 151, 236, .7);
+  }
+  .tn-nav.open .tn-sep { width: 100%; height: 1px; margin: 8px 0; opacity: .6; }
+}
