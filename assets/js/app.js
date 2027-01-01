@@ -274,8 +274,23 @@
       return '<a href="' + n.href + '"' + (active ? ' class="active" aria-current="page"' : '') + '>' + ic(n.icon) + '<span>' + esc(n.label) + '</span></a>';
     }).join('');
 
-    var catLinks = D.categories.slice(0, 6).map(function (c) {
-      return '<a href="games.html?cat=' + encodeURIComponent(c.slug) + '">' + ic(c.icon) + '<span>' + esc(c.name) + '</span></a>';
+    var exploreNav = [
+      { key: 'cats', href: 'index.html#categories', label: 'แนวเกม', icon: 'filter' },
+      { key: 'new', href: 'index.html#new-games', label: 'เกมมาใหม่', icon: 'sparkle' },
+      { key: 'featured', href: 'games.html?featured=1', label: 'เกมแนะนำ', icon: 'star' },
+      { key: 'rank', href: 'index.html#weekly-rank', label: 'มาแรงสัปดาห์นี้', icon: 'flame' }
+    ];
+    var exploreLinks = exploreNav.map(function (n) {
+      return '<a href="' + n.href + '"' + (page === n.key ? ' class="active"' : '') + '>' + ic(n.icon) + '<span>' + esc(n.label) + '</span></a>';
+    }).join('');
+
+    var aboutNav = [
+      { key: 'about', href: 'about.html#about', label: 'เกี่ยวกับ PLAY-THAI', icon: 'info' },
+      { key: 'features', href: 'about.html#features', label: 'ฟีเจอร์และหลักการของแพลตฟอร์ม', icon: 'zap' },
+      { key: 'why', href: 'about.html#why', label: 'ทำไมต้อง PLAY-THAI', icon: 'target' }
+    ];
+    var aboutLinks = aboutNav.map(function (n) {
+      return '<a href="' + n.href + '"' + (page === 'about' && n.key === 'about' ? ' class="active"' : '') + '>' + ic(n.icon) + '<span>' + esc(n.label) + '</span></a>';
     }).join('');
 
     var authArea;
@@ -306,13 +321,14 @@
       '<aside class="app-sidebar" id="appSidebar" aria-label="เมนูด้านข้าง">' + logo +
         '<div class="sb-label">เมนูหลัก</div>' +
         '<nav class="sb-nav" aria-label="เมนูหลัก">' + mainLinks + '</nav>' +
-        '<div class="sb-label">แนวเกม</div>' +
-        '<nav class="sb-nav sb-cats" aria-label="แนวเกม">' + catLinks + '</nav>' +
+        '<div class="sb-label">ค้นพบ</div>' +
+        '<nav class="sb-nav" aria-label="ค้นพบ">' + exploreLinks + '</nav>' +
+        '<div class="sb-label">เกี่ยวกับ PLAY-THAI</div>' +
+        '<nav class="sb-nav" aria-label="เกี่ยวกับ PLAY-THAI">' + aboutLinks + '</nav>' +
         '<div class="sb-spacer"></div>' +
         '<div class="sb-label">เพิ่มเติม</div>' +
         '<nav class="sb-nav" aria-label="เพิ่มเติม">' +
           '<a href="articles.html"' + (page === 'articles' || page === 'article' ? ' class="active"' : '') + '>' + ic('book') + '<span>บทความ</span></a>' +
-          '<a href="index.html#about">' + ic('info') + '<span>เกี่ยวกับเรา</span></a>' +
         '</nav>' +
       '</aside>' +
       '<div class="sb-backdrop" id="sbBackdrop"></div>' +
@@ -424,7 +440,9 @@
             '<li><a href="articles.html">บทความและคู่มือ</a></li>' +
           '</ul></div>' +
           '<div><h4>แพลตฟอร์ม</h4><ul>' +
-            '<li><a href="index.html#about">เกี่ยวกับ PLAY-THAI</a></li>' +
+            '<li><a href="about.html">เกี่ยวกับ PLAY-THAI</a></li>' +
+            '<li><a href="about.html#features">ฟีเจอร์และหลักการของแพลตฟอร์ม</a></li>' +
+            '<li><a href="about.html#why">ทำไมต้อง PLAY-THAI</a></li>' +
             '<li><a href="#" data-legal="rights">สิทธิ์และลิขสิทธิ์</a></li>' +
             '<li><a href="#" data-legal="report">การรายงานเนื้อหา</a></li>' +
             '<li><a href="register.html">สมัครสมาชิกฟรี</a></li>' +

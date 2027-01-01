@@ -1799,3 +1799,7 @@ html[data-theme="dark"] .fs-btn.fs-large { color: #7cc8ff; }
   .hero-intro-cta .btn-lg { padding: 11px 16px; font-size: 14px; }
   .hero-intro-meta { gap: 8px 16px; font-size: 12.5px; }
 }
+
+/* Sidebar: allow long menu labels to wrap nicely */
+.sb-nav a { white-space: normal; line-height: 1.45; }
+.sb-nav a .ic { margin-top: 1px; }
