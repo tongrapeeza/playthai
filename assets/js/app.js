@@ -261,6 +261,7 @@
 
     var mainNav = [
       { key: 'home', href: 'index.html', label: 'หน้าแรก', icon: 'home', match: ['home'] },
+      { key: 'articles', href: 'articles.html', label: 'บทความ', icon: 'book', match: ['articles', 'article'] },
       { key: 'games', href: 'games.html', label: 'สำรวจ', icon: 'compass', match: ['games', 'game'] },
       { key: 'projects', href: 'games.html?featured=1', label: 'โปรเจกต์', icon: 'layers', match: [] },
       { key: 'developers', href: 'developers.html', label: 'นักพัฒนา', icon: 'users', match: ['developers', 'developer'] },
@@ -326,10 +327,6 @@
         '<div class="sb-label">เกี่ยวกับ PLAY-THAI</div>' +
         '<nav class="sb-nav" aria-label="เกี่ยวกับ PLAY-THAI">' + aboutLinks + '</nav>' +
         '<div class="sb-spacer"></div>' +
-        '<div class="sb-label">เพิ่มเติม</div>' +
-        '<nav class="sb-nav" aria-label="เพิ่มเติม">' +
-          '<a href="articles.html"' + (page === 'articles' || page === 'article' ? ' class="active"' : '') + '>' + ic('book') + '<span>บทความ</span></a>' +
-        '</nav>' +
       '</aside>' +
       '<div class="sb-backdrop" id="sbBackdrop"></div>' +
       '<header class="app-topbar">' +
