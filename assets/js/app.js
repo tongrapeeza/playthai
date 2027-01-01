@@ -318,10 +318,6 @@
           '<div class="topbar-actions">' +
             '<span class="lang-pill" title="ภาษาไทย">' + ic('globe') + ' <b>TH</b></span>' +
             '<button class="icon-btn" id="themeToggle" type="button" title="สลับโหมด" aria-label="สลับโหมด"></button>' +
-            '<span class="fs-group" role="group" aria-label="ปรับขนาดตัวหนังสือ">' +
-              '<button class="icon-btn fs-btn" id="fontSizeDown" type="button" title="ลดขนาดตัวหนังสือ" aria-label="ลดขนาดตัวหนังสือ"><span>A</span><sup>&#8722;</sup></button>' +
-              '<button class="icon-btn fs-btn" id="fontSizeUp" type="button" title="เพิ่มขนาดตัวหนังสือ" aria-label="เพิ่มขนาดตัวหนังสือ"><span>A</span><sup>+</sup></button>' +
-            '</span>' +
             authArea +
           '</div>' +
         '</div>' +
@@ -369,30 +365,6 @@
     }
 
     var tt = $('#themeToggle'); if (tt) tt.addEventListener('click', toggleTheme);
-
-    // ---- font size controls (top-right): A- / A+
-    var FS_KEY = 'playthai_fontscale_v2';
-    var FS_VALS = [0.9, 1, 1.1, 1.2, 1.3], FS_LABELS = ['เล็ก', 'ปกติ', 'ใหญ่', 'ใหญ่พิเศษ', 'ใหญ่สุด'];
-    var fsDown = $('#fontSizeDown'), fsUp = $('#fontSizeUp');
-    var fsIdx = 1;
-    function applyFs(i) {
-      i = Math.max(0, Math.min(FS_VALS.length - 1, i));
-      document.documentElement.style.zoom = FS_VALS[i] === 1 ? '' : String(FS_VALS[i]);
-      if (fsDown) { fsDown.disabled = i === 0; fsDown.title = i === 0 ? 'ขนาดเล็กสุดแล้ว' : 'ลดขนาดตัวหนังสือ (ปัจจุบัน: ' + FS_LABELS[i] + ')'; }
-      if (fsUp) { fsUp.disabled = i === FS_VALS.length - 1; fsUp.title = i === FS_VALS.length - 1 ? 'ขนาดใหญ่สุดแล้ว' : 'เพิ่มขนาดตัวหนังสือ (ปัจจุบัน: ' + FS_LABELS[i] + ')'; }
-      return i;
-    }
-    function readFs() { try { var v = parseInt(localStorage.getItem(FS_KEY) || '1', 10); return (v >= 0 && v < FS_VALS.length) ? v : 1; } catch (e) { return 1; } }
-    function stepFs(d) {
-      var n = fsIdx + d;
-      if (n < 0 || n >= FS_VALS.length) return;
-      fsIdx = applyFs(n);
-      try { localStorage.setItem(FS_KEY, String(fsIdx)); } catch (e) {}
-      toast('ขนาดตัวหนังสือ: ' + FS_LABELS[fsIdx], 'info');
-    }
-    fsIdx = applyFs(readFs());
-    if (fsDown) fsDown.addEventListener('click', function () { stepFs(-1); });
-    if (fsUp) fsUp.addEventListener('click', function () { stepFs(1); });
 
     var chip = $('#userChip'), dd = $('#userDropdown');
     if (chip && dd) {

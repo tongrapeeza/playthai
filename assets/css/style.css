@@ -1724,17 +1724,6 @@ body.sb-collapsed .app-topbar { left: 0; }
   body, .app-sidebar, .app-topbar { transition: none; }
 }
 
-/* Font size toggle button (top-right) */
-.fs-btn { display: inline-flex; align-items: baseline; justify-content: center; gap: 0; font-family: var(--font-head); line-height: 1; padding: 0; }
-.fs-btn span { font-size: 14px; font-weight: 700; }
-.fs-btn sup { font-size: 9px; font-weight: 700; margin-left: 1px; line-height: 1; position: relative; top: -3px; }
-.fs-btn.fs-large { color: var(--primary); border-color: var(--primary-border); background: var(--primary-soft); }
-html[data-theme="dark"] .fs-btn.fs-large { color: #7cc8ff; }
-@media (max-width: 640px) {
-  .app-topbar .fs-btn { width: 32px; height: 34px; }
-  .app-topbar .fs-btn span { font-size: 13px; }
-}
-
 /* ==========================================================================
    Hero intro card (headline + search) above "โปรเจกต์มาแรง"
    ========================================================================== */
@@ -1804,24 +1793,6 @@ html[data-theme="dark"] .fs-btn.fs-large { color: #7cc8ff; }
 .sb-nav a { white-space: normal; line-height: 1.45; }
 .sb-nav a .ic { margin-top: 1px; }
 
-/* Font size group: A- / A+ buttons */
-.fs-group { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; flex-shrink: 0; }
-.fs-group .fs-btn { width: 31px; height: 34px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.fs-group .fs-btn + .fs-btn { border-left: 1px solid var(--border); }
-.fs-group .fs-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--heading); }
-.fs-group .fs-btn:disabled { opacity: .35; cursor: not-allowed; }
-.fs-group .fs-btn sup { top: -2px; }
-html[data-theme="dark"] .fs-group { border-color: var(--border); }
-@media (max-width: 640px) {
-  .fs-group .fs-btn { width: 28px; height: 34px; }
-  .fs-group .fs-btn span { font-size: 12px; }
-  .fs-group .fs-btn sup { font-size: 8px; }
-}
-@media (max-width: 380px) {
-  .topbar-actions { gap: 3px; }
-  .fs-group .fs-btn { width: 25px; }
-}
-
 /* Prevent overflow at larger text sizes on phones */
 @media (max-width: 640px) {
   .article-grid { grid-template-columns: 1fr; }
@@ -1883,7 +1854,6 @@ body { padding-left: 0 !important; padding-top: var(--tn-h) !important; }
 @media (max-width: 380px) {
   .tn-top { padding: 0 8px; gap: 4px; }
   .tn-top .header-cta { padding: 6px 8px; font-size: 11.5px; }
-  .fs-group .fs-btn { width: 25px; }
 }
 
 /* Desktop: let top nav wrap to fit all links; header height synced by JS */
@@ -1936,5 +1906,4 @@ section[id], .section[id], [id^="about"], #about, #features, #why, #categories, 
   .tn-top .sb-toggle { width: 30px; height: 30px; }
   .tn-top .sb-toggle .ic { width: 17px; height: 17px; }
   .tn-top .topbar-actions .icon-btn { width: 30px; height: 32px; }
-  .fs-group .fs-btn { width: 23px; height: 32px; }
 }
