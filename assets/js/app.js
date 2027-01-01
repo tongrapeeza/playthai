@@ -317,36 +317,52 @@
         '<span class="sb-logo-text"><b>PLAY-<span>THAI</span></b></span>' +
       '</a>';
 
+    var topMain = mainNav.map(function (n) {
+      var active = page === n.key || (n.match && n.match.indexOf(page) >= 0);
+      return '<a href="' + n.href + '"' + (active ? ' class="active" aria-current="page"' : '') + '>' + esc(n.label) + '</a>';
+    }).join('');
+    var topExplore = exploreNav.map(function (n) { return '<a href="' + n.href + '">' + esc(n.label) + '</a>'; }).join('');
+    var topAbout = aboutNav.map(function (n) {
+      return '<a href="' + n.href + '"' + (page === 'about' && n.key === 'about' ? ' class="active"' : '') + '>' + esc(n.label) + '</a>';
+    }).join('');
+
     host.className = 'site-header app-shell';
     host.innerHTML =
-      '<aside class="app-sidebar" id="appSidebar" aria-label="เมนูด้านข้าง">' + logo +
-        '<div class="sb-label">เมนูหลัก</div>' +
-        '<nav class="sb-nav" aria-label="เมนูหลัก">' + mainLinks + '</nav>' +
-        '<div class="sb-label">ค้นพบ</div>' +
-        '<nav class="sb-nav" aria-label="ค้นพบ">' + exploreLinks + '</nav>' +
-        '<div class="sb-label">เกี่ยวกับ PLAY-THAI</div>' +
-        '<nav class="sb-nav" aria-label="เกี่ยวกับ PLAY-THAI">' + aboutLinks + '</nav>' +
-        '<div class="sb-spacer"></div>' +
-      '</aside>' +
-      '<div class="sb-backdrop" id="sbBackdrop"></div>' +
-      '<header class="app-topbar">' +
-        '<button class="icon-btn sb-toggle" id="navToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">' + ic('menu') + '</button>' +
-        '<form class="topbar-search" id="topbarSearch" role="search">' +
-          '<span class="ts-ico" aria-hidden="true">' + ic('search') + '</span>' +
-          '<label class="sr-only" for="topbarSearchInput">ค้นหาเกม สตูดิโอ หรือแนวเกม</label>' +
-          '<input id="topbarSearchInput" type="search" placeholder="ค้นหาเกม สตูดิโอ แนวเกม..." autocomplete="off">' +
-          '<kbd>/</kbd>' +
-        '</form>' +
-        '<div class="topbar-actions">' +
-          '<span class="lang-pill" title="ภาษาไทย">' + ic('globe') + ' <b>TH</b></span>' +
-          '<button class="icon-btn" id="themeToggle" type="button" title="สลับโหมด" aria-label="สลับโหมด"></button>' +
-          '<span class="fs-group" role="group" aria-label="ปรับขนาดตัวหนังสือ">' +
-            '<button class="icon-btn fs-btn" id="fontSizeDown" type="button" title="ลดขนาดตัวหนังสือ" aria-label="ลดขนาดตัวหนังสือ"><span>A</span><sup>&#8722;</sup></button>' +
-            '<button class="icon-btn fs-btn" id="fontSizeUp" type="button" title="เพิ่มขนาดตัวหนังสือ" aria-label="เพิ่มขนาดตัวหนังสือ"><span>A</span><sup>+</sup></button>' +
-          '</span>' +
-          authArea +
+      '<header class="app-topbar topnav" id="appTopbar">' +
+        '<div class="tn-row tn-top">' + logo +
+          '<form class="topbar-search" id="topbarSearch" role="search">' +
+            '<span class="ts-ico" aria-hidden="true">' + ic('search') + '</span>' +
+            '<label class="sr-only" for="topbarSearchInput">ค้นหาเกม สตูดิโอ หรือแนวเกม</label>' +
+            '<input id="topbarSearchInput" type="search" placeholder="ค้นหาเกม สตูดิโอ แนวเกม..." autocomplete="off">' +
+            '<kbd>/</kbd>' +
+          '</form>' +
+          '<div class="topbar-actions">' +
+            '<span class="lang-pill" title="ภาษาไทย">' + ic('globe') + ' <b>TH</b></span>' +
+            '<button class="icon-btn" id="themeToggle" type="button" title="สลับโหมด" aria-label="สลับโหมด"></button>' +
+            '<span class="fs-group" role="group" aria-label="ปรับขนาดตัวหนังสือ">' +
+              '<button class="icon-btn fs-btn" id="fontSizeDown" type="button" title="ลดขนาดตัวหนังสือ" aria-label="ลดขนาดตัวหนังสือ"><span>A</span><sup>&#8722;</sup></button>' +
+              '<button class="icon-btn fs-btn" id="fontSizeUp" type="button" title="เพิ่มขนาดตัวหนังสือ" aria-label="เพิ่มขนาดตัวหนังสือ"><span>A</span><sup>+</sup></button>' +
+            '</span>' +
+            authArea +
+          '</div>' +
         '</div>' +
+        '<nav class="tn-row tn-nav" aria-label="เมนูหลัก">' +
+          topMain +
+          '<span class="tn-sep" aria-hidden="true"></span>' +
+          topExplore +
+          '<span class="tn-sep" aria-hidden="true"></span>' +
+          topAbout +
+        '</nav>' +
       '</header>';
+
+    function syncHeaderHeight() {
+      var bar = document.querySelector('.app-topbar'); if (!bar) return;
+      var set = function () { document.documentElement.style.setProperty('--tn-h', (bar.offsetHeight + 2) + 'px'); };
+      set();
+      if (window.ResizeObserver) { try { new ResizeObserver(set).observe(bar); } catch (e) {} }
+      window.addEventListener('resize', set);
+    }
+    syncHeaderHeight();
 
     var SB_KEY = 'playthai_sidebar_collapsed';
     var sb = $('#appSidebar'), bd = $('#sbBackdrop'), nt = $('#navToggle');

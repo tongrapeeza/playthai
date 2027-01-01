@@ -1827,3 +1827,69 @@ html[data-theme="dark"] .fs-group { border-color: var(--border); }
   .article-grid { grid-template-columns: 1fr; }
   .article-card, .article-item, .article-card .body, .article-card .thumb { min-width: 0; max-width: 100%; }
 }
+
+/* ==========================================================================
+   Top navigation layout (menu moved from left sidebar to top header)
+   ========================================================================== */
+:root { --tn-h: 104px; }
+body { padding-left: 0 !important; padding-top: var(--tn-h) !important; }
+.app-topbar.topnav {
+  left: 0 !important; right: 0; top: 0; height: auto !important; z-index: 70;
+  display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0;
+  background: var(--topbar-bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.tn-row { display: flex; align-items: center; width: 100%; }
+.tn-top { height: 62px; padding: 0 24px; gap: 16px; }
+.tn-top .sb-logo { margin: 0; flex-shrink: 0; }
+.tn-top .topbar-search { flex: 1 1 320px; max-width: 480px; margin: 0 0 0 8px; }
+.tn-top .topbar-actions { margin-left: auto; flex-shrink: 0; }
+.tn-nav {
+  height: 42px; padding: 0 20px; gap: 2px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+  scrollbar-width: none; -ms-overflow-style: none;
+  justify-content: flex-start;
+}
+.tn-nav::-webkit-scrollbar { display: none; }
+.tn-nav a {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  padding: 6px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 500;
+  color: var(--text-2); white-space: nowrap; transition: background .15s, color .15s;
+}
+.tn-nav a:hover { background: var(--surface-2); color: var(--heading); }
+.tn-nav a.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.tn-sep { width: 1px; height: 18px; background: var(--border); margin: 0 8px; flex-shrink: 0; }
+
+@media (max-width: 1024px) {
+  :root { --tn-h: 100px; }
+  .tn-top { height: 60px; padding: 0 14px; gap: 10px; }
+  .tn-nav { height: 40px; padding: 0 10px; }
+}
+@media (max-width: 640px) {
+  :root { --tn-h: 98px; }
+  .tn-top { height: 58px; padding: 0 10px; gap: 6px; }
+  .tn-top .sb-logo { margin: 0; gap: 0; }
+  .tn-top .sb-logo-text { display: none; }
+  .tn-top .sb-logo-mark { width: 36px; height: 36px; }
+  .tn-top .topbar-search { flex: 1 1 0; min-width: 0; max-width: none; margin: 0; height: 36px; padding: 0 8px; }
+  .tn-top .topbar-search kbd { display: none; }
+  .tn-top .topbar-actions { gap: 4px; }
+  .tn-top .header-cta { padding: 7px 10px; font-size: 12px; }
+  .tn-nav { height: 40px; padding: 0 8px; }
+  .tn-nav a { font-size: 13px; padding: 5px 9px; }
+  .tn-sep { margin: 0 4px; }
+}
+@media (max-width: 380px) {
+  .tn-top { padding: 0 8px; gap: 4px; }
+  .tn-top .header-cta { padding: 6px 8px; font-size: 11.5px; }
+  .fs-group .fs-btn { width: 25px; }
+}
+
+/* Desktop: let top nav wrap to fit all links; header height synced by JS */
+@media (min-width: 641px) {
+  .tn-nav { flex-wrap: wrap; height: auto; min-height: 42px; padding: 4px 20px; overflow: visible; white-space: normal; row-gap: 2px; }
+}
+
+/* Anchor offset follows dynamic top-nav height */
+section[id], .section[id], [id^="about"], #about, #features, #why, #categories, #new-games, #weekly-rank { scroll-margin-top: calc(var(--tn-h, 104px) + 12px); }
