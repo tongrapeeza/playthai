@@ -325,6 +325,12 @@
           topMain +
           '<span class="tn-sep" aria-hidden="true"></span>' +
           topAbout +
+          (user ? '' :
+            '<span class="tn-sep tn-sep-auth" aria-hidden="true"></span>' +
+            '<div class="tn-auth">' +
+              '<a class="tn-auth-login" href="login.html">' + ic('user') + '<span>เข้าสู่ระบบ</span></a>' +
+              '<a class="tn-auth-signup" href="register.html">' + ic('user') + '<span>สมัครสมาชิกฟรี</span></a>' +
+            '</div>') +
         '</nav>' +
       '</header>' +
       '<div class="tn-backdrop" id="tnBackdrop"></div>';

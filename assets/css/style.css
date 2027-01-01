@@ -1957,3 +1957,32 @@ html[data-theme="light"] .tn-nav {
   }
   .tn-nav.open .tn-sep { width: 100%; height: 1px; margin: 8px 0; opacity: .6; }
 }
+
+/* ==========================================================================
+   Mobile drawer fixes: solid panel in both themes + auth links inside menu
+   ========================================================================== */
+.tn-auth { display: none; }
+@media (max-width: 1024px) {
+  /* hide topbar login/signup on small screens (moved into drawer) */
+  .tn-top .header-login, .tn-top .header-cta { display: none !important; }
+  /* solid opaque drawer background regardless of theme rules */
+  .tn-nav.open, html[data-theme="light"] .tn-nav.open, html[data-theme="dark"] .tn-nav.open {
+    background: var(--bg-2) !important;
+    background-image: none !important;
+  }
+  .tn-nav.open .tn-auth {
+    display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 4px 2px 2px;
+  }
+  .tn-nav.open .tn-auth a {
+    justify-content: center; gap: 8px; width: 100%; padding: 13px 14px; font-size: 15px; font-weight: 700;
+    border-radius: 12px;
+  }
+  .tn-nav.open .tn-auth a.tn-auth-login {
+    background: transparent; border: 1px solid var(--border-strong); color: var(--heading); box-shadow: none;
+  }
+  .tn-nav.open .tn-auth a.tn-auth-signup {
+    background: linear-gradient(180deg, #4db5ff, #2f97ec); color: #04121f !important; border-color: #2f97ec;
+    box-shadow: 0 12px 22px -12px rgba(47, 151, 236, .75);
+  }
+  .tn-nav.open .tn-sep-auth { display: block; }
+}
