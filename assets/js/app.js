@@ -275,25 +275,6 @@
       return '<a href="' + n.href + '"' + (active ? ' class="active" aria-current="page"' : '') + '>' + ic(n.icon) + '<span>' + esc(n.label) + '</span></a>';
     }).join('');
 
-    var exploreNav = [
-      { key: 'cats', href: 'index.html#categories', label: 'แนวเกม', icon: 'filter' },
-      { key: 'new', href: 'index.html#new-games', label: 'เกมมาใหม่', icon: 'sparkle' },
-      { key: 'featured', href: 'games.html?featured=1', label: 'เกมแนะนำ', icon: 'star' },
-      { key: 'rank', href: 'index.html#weekly-rank', label: 'มาแรงสัปดาห์นี้', icon: 'flame' }
-    ];
-    var exploreLinks = exploreNav.map(function (n) {
-      return '<a href="' + n.href + '"' + (page === n.key ? ' class="active"' : '') + '>' + ic(n.icon) + '<span>' + esc(n.label) + '</span></a>';
-    }).join('');
-
-    var aboutNav = [
-      { key: 'about', href: 'about.html#about', label: 'เกี่ยวกับ PLAY-THAI', icon: 'info' },
-      { key: 'features', href: 'about.html#features', label: 'ฟีเจอร์และหลักการของแพลตฟอร์ม', icon: 'zap' },
-      { key: 'why', href: 'about.html#why', label: 'ทำไมต้อง PLAY-THAI', icon: 'target' }
-    ];
-    var aboutLinks = aboutNav.map(function (n) {
-      return '<a href="' + n.href + '"' + (page === 'about' && n.key === 'about' ? ' class="active"' : '') + '>' + ic(n.icon) + '<span>' + esc(n.label) + '</span></a>';
-    }).join('');
-
     var authArea;
     if (user) {
       authArea =
@@ -321,10 +302,7 @@
       var active = page === n.key || (n.match && n.match.indexOf(page) >= 0);
       return '<a href="' + n.href + '"' + (active ? ' class="active" aria-current="page"' : '') + '>' + esc(n.label) + '</a>';
     }).join('');
-    var topExplore = exploreNav.map(function (n) { return '<a href="' + n.href + '">' + esc(n.label) + '</a>'; }).join('');
-    var topAbout = aboutNav.map(function (n) {
-      return '<a href="' + n.href + '"' + (page === 'about' && n.key === 'about' ? ' class="active"' : '') + '>' + esc(n.label) + '</a>';
-    }).join('');
+    var topAbout = '<a href="about.html"' + (page === 'about' ? ' class="active" aria-current="page"' : '') + '>เกี่ยวกับ PLAY-THAI</a>';
 
     host.className = 'site-header app-shell';
     host.innerHTML =
@@ -348,8 +326,6 @@
         '</div>' +
         '<nav class="tn-row tn-nav" aria-label="เมนูหลัก">' +
           topMain +
-          '<span class="tn-sep" aria-hidden="true"></span>' +
-          topExplore +
           '<span class="tn-sep" aria-hidden="true"></span>' +
           topAbout +
         '</nav>' +
