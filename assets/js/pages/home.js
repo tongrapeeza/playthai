@@ -119,12 +119,7 @@
         '<strong>' + esc(c.name) + '</strong>' +
         '<small>' + count + ' เกม</small>' +
       '</a>';
-    }).join('') +
-    '<a class="gcat-tile gcat-all" href="games.html">' +
-      '<span class="gcat-art"><span class="gcat-ico">' + ic('layers') + '</span></span>' +
-      '<strong>ดูทุกแนว</strong>' +
-      '<small>' + games.length + ' เกม</small>' +
-    '</a>';
+    }).join('');
 
     // ---- trending this week (ranked list)
     var weekTop = games.slice().sort(function (a, b) { return (b.playClicks || 0) - (a.playClicks || 0); }).slice(0, 5);
