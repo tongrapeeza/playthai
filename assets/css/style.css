@@ -1723,3 +1723,14 @@ body.sb-collapsed .app-topbar { left: 0; }
 @media (prefers-reduced-motion: reduce) {
   body, .app-sidebar, .app-topbar { transition: none; }
 }
+
+/* Font size toggle button (top-right) */
+.fs-btn { display: inline-flex; align-items: baseline; justify-content: center; gap: 0; font-family: var(--font-head); line-height: 1; padding: 0; }
+.fs-btn span { font-size: 14px; font-weight: 700; }
+.fs-btn sup { font-size: 9px; font-weight: 700; margin-left: 1px; line-height: 1; position: relative; top: -3px; }
+.fs-btn.fs-large { color: var(--primary); border-color: var(--primary-border); background: var(--primary-soft); }
+html[data-theme="dark"] .fs-btn.fs-large { color: #7cc8ff; }
+@media (max-width: 640px) {
+  .app-topbar .fs-btn { width: 32px; height: 34px; }
+  .app-topbar .fs-btn span { font-size: 13px; }
+}

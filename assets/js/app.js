@@ -327,6 +327,7 @@
         '<div class="topbar-actions">' +
           '<span class="lang-pill" title="ภาษาไทย">' + ic('globe') + ' <b>TH</b></span>' +
           '<button class="icon-btn" id="themeToggle" type="button" title="สลับโหมด" aria-label="สลับโหมด"></button>' +
+          '<button class="icon-btn fs-btn" id="fontSizeToggle" type="button" title="ขนาดตัวหนังสือ: ปกติ" aria-label="ปรับขนาดตัวหนังสือ"><span>A</span><sup>+</sup></button>' +
           authArea +
         '</div>' +
       '</header>';
@@ -363,6 +364,30 @@
     }
 
     var tt = $('#themeToggle'); if (tt) tt.addEventListener('click', toggleTheme);
+
+    // ---- font size control (top-right)
+    var FS_KEY = 'playthai_fontscale';
+    var FS_VALS = [1, 1.1, 1.2], FS_LABELS = ['ปกติ', 'ใหญ่', 'ใหญ่พิเศษ'];
+    var fsBtn = $('#fontSizeToggle');
+    function applyFs(i) {
+      i = ((i % FS_VALS.length) + FS_VALS.length) % FS_VALS.length;
+      document.documentElement.style.zoom = FS_VALS[i] === 1 ? '' : String(FS_VALS[i]);
+      if (fsBtn) {
+        fsBtn.title = 'ขนาดตัวหนังสือ: ' + FS_LABELS[i] + ' (กดเพื่อเปลี่ยน)';
+        fsBtn.setAttribute('aria-label', 'ปรับขนาดตัวหนังสือ ปัจจุบัน: ' + FS_LABELS[i]);
+        fsBtn.classList.toggle('fs-large', i > 0);
+        fsBtn.innerHTML = '<span>A</span><sup>' + (i === 0 ? '+' : i === 1 ? '++' : '+++') + '</sup>';
+      }
+      return i;
+    }
+    function readFs() { try { var v = parseInt(localStorage.getItem(FS_KEY) || '0', 10); return (v >= 0 && v < FS_VALS.length) ? v : 0; } catch (e) { return 0; } }
+    var fsIdx = applyFs(readFs());
+    if (fsBtn) fsBtn.addEventListener('click', function () {
+      fsIdx = applyFs(fsIdx + 1);
+      try { localStorage.setItem(FS_KEY, String(fsIdx)); } catch (e) {}
+      toast('ขนาดตัวหนังสือ: ' + FS_LABELS[fsIdx], 'info');
+    });
+
     var chip = $('#userChip'), dd = $('#userDropdown');
     if (chip && dd) {
       chip.addEventListener('click', function (e) { e.stopPropagation(); var open = dd.classList.toggle('open'); chip.setAttribute('aria-expanded', open ? 'true' : 'false'); });
