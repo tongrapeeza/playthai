@@ -1709,3 +1709,17 @@ html[data-theme="dark"] .rank-no { color: #fb7185; }
 }
 
 .section[id], section[id] { scroll-margin-top: 80px; }
+
+/* ==========================================================================
+   Collapsible sidebar (desktop toggle, state saved)
+   ========================================================================== */
+.app-topbar .sb-toggle { display: grid; }
+body { transition: padding-left .25s ease; }
+.app-sidebar { transition: transform .25s ease; }
+.app-topbar { transition: left .25s ease; }
+body.sb-collapsed { padding-left: 0; }
+body.sb-collapsed .app-sidebar { transform: translateX(-100%); box-shadow: none; }
+body.sb-collapsed .app-topbar { left: 0; }
+@media (prefers-reduced-motion: reduce) {
+  body, .app-sidebar, .app-topbar { transition: none; }
+}

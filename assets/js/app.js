@@ -331,10 +331,22 @@
         '</div>' +
       '</header>';
 
+    var SB_KEY = 'playthai_sidebar_collapsed';
     var sb = $('#appSidebar'), bd = $('#sbBackdrop'), nt = $('#navToggle');
+    function isDesktop() { return window.matchMedia('(min-width: 1025px)').matches; }
+    function applyCollapsed(collapsed) {
+      document.body.classList.toggle('sb-collapsed', !!collapsed);
+      try { localStorage.setItem(SB_KEY, collapsed ? '1' : '0'); } catch (e) {}
+    }
+    try { if (localStorage.getItem(SB_KEY) === '1') document.body.classList.add('sb-collapsed'); } catch (e) {}
     function closeSb() { if (!sb) return; sb.classList.remove('open'); if (bd) bd.classList.remove('open'); if (nt) { nt.setAttribute('aria-expanded', 'false'); nt.innerHTML = ic('menu'); } }
     function toggleSb() {
       if (!sb) return;
+      if (isDesktop()) {
+        applyCollapsed(!document.body.classList.contains('sb-collapsed'));
+        if (nt) nt.setAttribute('aria-expanded', document.body.classList.contains('sb-collapsed') ? 'false' : 'true');
+        return;
+      }
       var open = sb.classList.toggle('open'); if (bd) bd.classList.toggle('open', open);
       if (nt) { nt.setAttribute('aria-expanded', open ? 'true' : 'false'); nt.innerHTML = ic(open ? 'x' : 'menu'); }
     }
